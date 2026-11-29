@@ -1,0 +1,20 @@
+# Hugo build outputs & cache
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# OS & IDE artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Temp / logs
+*.log
+tmp/

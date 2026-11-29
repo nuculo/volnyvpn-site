@@ -1,0 +1,144 @@
+baseURL: "https://volnyvpn.com/"
+title: "VolnyVPN"
+
+enableRobotsTXT: true
+enableGitInfo: false
+enableEmoji: true
+hasCJKLanguage: false
+
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
+
+module:
+  hugoVersion:
+    extended: true
+    min: "0.146.0"
+  imports:
+    - path: github.com/imfing/hextra
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+outputs:
+  home: [HTML, llms]
+  page: [HTML]
+  section: [HTML, RSS]
+
+params:
+  description: "High-speed, censorship-resistant VPN engineered by Nuculo Incorporated to bypass DPI, QUIC throttling, and ISP whitelists without speed drops."
+  navbar:
+    displayTitle: true
+    displayLogo: true
+    logo:
+      path: images/logo.svg
+      dark: images/logo.svg
+      width: 28
+      height: 28
+    width: wide
+  page:
+    width: normal
+    tabs:
+      sync: true
+  theme:
+    default: dark
+    displayToggle: true
+  footer:
+    enable: true
+    displayCopyright: true
+    displayPoweredBy: false
+    width: normal
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+      tokenize: forward
+
+menu:
+  main:
+    - identifier: navDocs
+      name: Docs
+      pageRef: /docs
+      weight: 1
+    - identifier: navDownload
+      name: Download
+      pageRef: /download
+      weight: 2
+    - identifier: navBilling
+      name: Pricing / Billing
+      pageRef: /docs/billing
+      weight: 3
+    - identifier: navTelegram
+      name: Telegram Bot
+      url: "https://t.me/volnyvpn_bot"
+      weight: 4
+      params:
+        type: link
+        icon: telegram
+    - name: Search
+      weight: 5
+      params:
+        type: search
+    - name: Theme Toggle
+      weight: 6
+      params:
+        type: theme-toggle
+    - name: Language Switch
+      weight: 7
+      params:
+        type: language-switch
+        icon: globe-alt
+
+languages:
+  en:
+    label: English
+    locale: en-US
+    contentDir: content/en
+    weight: 1
+    title: "VolnyVPN"
+    params:
+      description: "High-speed, censorship-resistant VPN engineered by Nuculo Incorporated to bypass DPI, QUIC throttling, and ISP whitelists without speed drops."
+  ru:
+    label: Русский
+    locale: ru-RU
+    contentDir: content/ru
+    weight: 2
+    title: "VolnyVPN"
+    params:
+      description: "Высокоскоростной устойчивый к блокировкам VPN от Nuculo Incorporated для обхода DPI, замедления QUIC и белых списков провайдеров без потери скорости."
+  de:
+    label: Deutsch
+    locale: de-DE
+    contentDir: content/de
+    weight: 3
+    title: "VolnyVPN"
+    params:
+      description: "Hochgeschwindigkeits-VPN von Nuculo Incorporated zur Umgehung von DPI, QUIC-Drosselung und ISP-Whitelists ohne Geschwindigkeitsverlust."
+  es:
+    label: Español
+    locale: es-ES
+    contentDir: content/es
+    weight: 4
+    title: "VolnyVPN"
+    params:
+      description: "VPN de alta velocidad resistente a la censura diseñada por Nuculo Incorporated para evadir DPI, limitación QUIC y listas blancas de ISP."
+  pt:
+    label: Português
+    locale: pt-BR
+    contentDir: content/pt
+    weight: 5
+    title: "VolnyVPN"
+    params:
+      description: "VPN de alta velocidade resistente à censura projetada pela Nuculo Incorporated para contornar DPI, limitação QUIC e listas brancas de provedores."
+  tr:
+    label: Türkçe
+    locale: tr-TR
+    contentDir: content/tr
+    weight: 6
+    title: "VolnyVPN"
+    params:
+      description: "DPI engellerini, QUIC yavaşlatmalarını ve İSS beyaz listelerini hız kaybı olmadan aşmak için Nuculo Incorporated tarafından geliştirilen yüksek hızlı VPN."
