@@ -55,7 +55,7 @@ Public beta installers of the native VolnyVPN client or open-source `sing-box` c
   {{< /tab >}}
   {{< tab name="Connected, No Internet" >}}
 1. **Check System Clock:** VLESS-Reality and TLS 1.3 require your Windows clock to be within **60 seconds** of real UTC time. Go to **Settings → Time & Language → Date & time** and click **Sync now**.
-2. **Conflicting VPN Adapters:** Disable any background WireGuard, Cisco AnyConnect, Cloudflare WARP, or third-party "DPI goodbye" packet manglers (`WinDivert`)—running two packet interceptors simultaneously drops SYN/ACK packets.
+2. **Conflicting VPN Adapters:** Disable any background WireGuard, Cisco AnyConnect, Cloudflare WARP, or third-party "DPI goodbye" packet manglers (`WinDivert`). Running two packet interceptors simultaneously drops SYN/ACK packets.
 3. **Switch Transport:** In your server list, switch from an automatic UDP node (`Hysteria 2`) to a **Stealth TCP (`VLESS-Reality`)** node in Stockholm, Helsinki, or Frankfurt.
   {{< /tab >}}
   {{< tab name="WSL2 & Docker" >}}

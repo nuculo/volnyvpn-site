@@ -1,100 +1,151 @@
 ---
-title: "VolnyVPN — Sansüre Dayanıklı Yüksek Hızlı VPN"
-layout: hextra-home
-description: "DPI engellerini, QUIC yavaşlatmalarını ve İSS beyaz listelerini hız kaybı olmadan aşmak için Nuculo Incorporated tarafından geliştirildi."
+title: "VolnyVPN: Engelli Ağlar İçin Hızlı VPN"
+description: "Ev Wi-Fi bağlantısında ve sıkı filtrelenen mobil LTE/5G ağlarında 4K video, sesli görüşme ve iş araçları. Sıfır etkinlik kaydı, tek bağlantıda 5 cihaz."
+
+hero:
+  headline: "Mobil şebekeler kısıtlandığında bile çalışmaya devam eden VPN."
+  subtitle: "YouTube videolarını 4K izleyin, kesintisiz sesli ve görüntülü görüşme yapın, tüm iş araçlarınızı tam hızda kullanın. Tek bir abonelik bağlantısı sıfır kayıtla 5 cihaza kadar bağlanır."
+  primaryCta: "Windows ve Mobil İçin İndir"
+  secondaryCta: "@volnyvpn_bot üzerinden anahtar al"
+
+client:
+  statusConnected: "Bağlı"
+  transportLabel: "Protokol"
+  routeLabel: "Çıkış konumu"
+  footerLeft: "0 kayıt · Sadece RAM sunucu"
+  footerRight: "Otomatik sub-url"
+  routes:
+    - code: "TR"
+      city: "İstanbul"
+      label: "İstanbul, TR"
+      ping: "14 ms"
+    - code: "DE"
+      city: "Frankfurt"
+      label: "Frankfurt, DE"
+      ping: "36 ms"
+    - code: "SE"
+      city: "Stockholm"
+      label: "Stockholm, SE"
+      ping: "42 ms"
+    - code: "FI"
+      city: "Helsinki"
+      label: "Helsinki, FI"
+      ping: "44 ms"
+    - code: "PL"
+      city: "Varşova"
+      label: "Varşova, PL"
+      ping: "34 ms"
+
+compare:
+  title: "Sıradan VPN'ler neden engellenir ve VolnyVPN nasıl açık kalır"
+  subtitle: "İnternet sağlayıcıları paket başlıklarını anlık olarak inceler. VolnyVPN, kolayca tanınan eski VPN protokolleri yerine trafiği normal HTTPS web bağlantısı gibi gösterir."
+  legacyTag: "Standart VPN'ler"
+  legacyTitle: "Klasik WireGuard, OpenVPN ve IPSec"
+  legacyItems:
+    - lead: "Saniyeler içinde tespit edilir"
+      body: "Sabit paket imzaları DPI filtreleri tarafından bağlantı kurulmadan hemen düşürülür."
+    - lead: "Mobil LTE ve 5G hatlarında kopar"
+      body: "Mobil operatörler UDP portlarını yavaşlatır ve baz istasyonlarında sıkı alan adı izin listeleri uygular."
+    - lead: "Sürekli elle dosya değiştirme zahmeti"
+      body: "Engellenen her sunucu adresinde tüm cihazlara yeni yapılandırma dosyası yüklemeniz gerekir."
+    - lead: "Disk kaydı tutan sıradan sunucular"
+      body: "Standart sanal sunucular sistem günlüklerini kalıcı disklere yazar."
+  volnyTag: "VolnyVPN"
+  volnyTitle: "Gizli TLS 1.3 ve HTTP/3 Aktarımı"
+  volnyItems:
+    - lead: "Normal HTTPS web trafiği gibi görünür"
+      body: "VLESS-Reality ve Hysteria 2, 443 numaralı port üzerinden standart tarayıcı trafiğiyle aynı yapıyı kullanır."
+    - lead: "Sıkı mobil şebekeler için tasarlandı"
+      body: "Mobil veri için gizli TCP ile ev fiber interneti için hızlı UDP arasında tek dokunuşla geçiş yapın."
+    - lead: "Kendini güncelleyen tek abonelik bağlantısı"
+      body: "Kişisel sub-url bağlantınızı bir kez ekleyin; yeni rotalar arka planda otomatik güncellenir."
+    - lead: "Salt okunur RAM tabanlı sunucular"
+      body: "Düğümler diske yazmadan doğrudan RAM üzerinde çalışır; veri merkezleri trafiği inceleyemez."
+  engTitle: "Ağ mühendisleri için"
+  engBody: "Sunucular dm-verity doğrulamalı salt okunur Fedora CoreOS ve Flatcar Container Linux imajlarıyla tmpfs RAM üzerinde günlük kaydı kapalı olarak çalışır. VLESS-Reality (XTLS-Vision), Hysteria 2 ve AmneziaWG desteklenir."
+  engLink: "Teknik dokümantasyonu oku"
+
+locations:
+  title: "Doğrudan sunucu konumları"
+  subtitle: "7 bölgenin tamamı kota sınırı olmadan her pakete dahildir."
+  note: "Türkiye ve Avrupa'dan ölçülen tipik gecikme süreleri"
+  colCity: "Konum"
+  colCode: "Bölge"
+  colPing: "Tipik ping"
+  colBestFor: "En uygun kullanım"
+  rows:
+    - city: "İstanbul, Türkiye"
+      code: "TR-IST"
+      ping: "10 - 22 ms"
+      use: "Türkiye ve çevre bölgeler için en düşük gecikme, 4K yayın ve sesli aramalar"
+    - city: "Frankfurt, Almanya"
+      code: "DE-FRA"
+      ping: "34 - 45 ms"
+      use: "Yapay zeka araçları, GitHub, bulut API servisleri ve Avrupa omurgası"
+    - city: "Varşova, Polonya"
+      code: "PL-WAW"
+      ping: "32 - 42 ms"
+      use: "Düşük gecikmeli çevrimiçi oyunlar ve Discord sesli sohbet"
+    - city: "Stockholm, İsveç"
+      code: "SE-ARN"
+      ping: "38 - 48 ms"
+      use: "Doğrudan Tier-1 omurga bağlantısı ve sıkı mobil şebeke rotaları"
+    - city: "Helsinki, Finlandiya"
+      code: "FI-HEL"
+      ping: "40 - 50 ms"
+      use: "Kuzey ve Doğu Avrupa için yüksek hızlı sabit hat"
+    - city: "Almatı, Kazakistan"
+      code: "KZ-ALA"
+      ping: "45 - 65 ms"
+      use: "Orta Asya için doğrudan bölgesel yönlendirme"
+    - city: "ABD Doğu (Virginia / NY)"
+      code: "US-IAD"
+      ping: "110 - 130 ms"
+      use: "ABD'ye özel yapay zeka servisleri ve medya katalogları"
+
+pricing:
+  title: "Hesap açmadan net fiyatlandırma"
+  subtitle: "Web sitesinde e-posta veya telefon numarası istemiyoruz. Anahtarlar doğrudan Telegram üzerinden üretilir."
+  plans:
+    - name: "1 Ay"
+      price: "$4.90"
+      period: "/ ay"
+      desc: "Kota sınırı olmadan 7 konumun tamamında tam hız. Seyahatler ve tüm cihazlarınızda denemek için ideal."
+      devices: "Tek bağlantıda 5 cihaza kadar"
+      cta: "1 aylık anahtar al"
+      featured: false
+    - name: "6 Ay"
+      badge: "Popüler"
+      price: "$3.90"
+      period: "/ ay"
+      desc: "6 ayda bir faturalandırılır ($23.40). Otomatik rota güncellemeleri ve Stealth TCP düğümleri dahildir."
+      devices: "Tek bağlantıda 5 cihaza kadar"
+      cta: "6 aylık anahtar al"
+      featured: true
+    - name: "1 Yıl"
+      badge: "%35 İndirim"
+      price: "$3.20"
+      period: "/ ay"
+      desc: "Yıllık faturalandırılır ($38.40). Telefon, dizüstü ve masaüstü bilgisayarınızda bir kez kurun."
+      devices: "Tek bağlantıda 5 cihaza kadar"
+      cta: "1 yıllık anahtar al"
+      featured: false
+  trialTitle: "Önce kendi operatörünüzde denemek ister misiniz?"
+  trialText: "Telegram'da @volnyvpn_bot botunu başlatarak deneme anahtarı alın ve hızı 60 saniyede test edin."
+  payLabel: "Ödeme yöntemleri:"
+  payDetailsLink: "Ödeme ve cihaz kuralları"
+
+faq:
+  title: "Sıkça sorulan sorular"
+  subtitle: "Mobil şebeke engelleri, cihaz sınırı, ödemeler ve gizlilik hakkında net yanıtlar."
+  docsLink: "Tüm kurulum rehberleri"
+  items:
+    - q: "Diğer VPN'ler bağlanamadığında mobil LTE/5G hattında çalışır mı?"
+      a: "Evet. VolnyVPN, TCP 443 portu üzerinden VLESS-Reality kullandığı için operatör filtrelerine standart bir HTTPS web sitesi ziyareti gibi görünür."
+    - q: "Bir sunucu IP adresi engellenirse yeni dosya indirmem gerekir mi?"
+      a: "Hayır. Uygulamanıza abonelik bağlantınızı (sub-url) yalnızca bir kez eklersiniz; yeni adresler otomatik olarak çekilir."
+    - q: "Nasıl ödeme yapabilirim?"
+      a: "@volnyvpn_bot üzerinden Telegram Stars (SBP ile yüklenebilir), TON ve USDT kripto para ya da Stripe aracılığıyla Visa, Mastercard, Apple Pay ve Google Pay ile ödeme yapabilirsiniz."
+    - q: "Hangi verileri kaydediyorsunuz?"
+      a: "Tarama geçmişi, DNS sorguları veya hedef IP adresleri kaydedilmez. Sunucularımız Fedora CoreOS ve Flatcar Linux üzerinde yalnızca RAM'de çalışır ve diske günlük yazmaz."
 ---
-
-<div class="hx:mt-4 hx:mb-6">
-{{< hextra/hero-badge link="https://t.me/volnyvpn_bot" >}}
-  <span class="hx:w-2 hx:h-2 hx:rounded-full hx:bg-emerald-400 hx:inline-block"></span>
-  <span>Nuculo Incorporated · VLESS-Reality · Hysteria 2 · Disksiz CoreOS Sunucular</span>
-{{< /hextra/hero-badge >}}
-</div>
-
-<div class="hx:mt-2 hx:mb-6">
-{{< hextra/hero-headline >}}
-  Kısıtlamasız Gizlilik.&nbsp;<br class="hx:sm:block hx:hidden" />Her Güvenlik Duvarının Ötesinde.
-{{< /hextra/hero-headline >}}
-</div>
-
-<div class="hx:mb-4 hx:max-w-3xl">
-{{< hextra/hero-subtitle >}}
-  <strong>Nuculo Incorporated</strong> imzalı <strong>VolnyVPN</strong>; aktif Derin Paket İnceleme (DPI), QUIC hız kısıtlamaları ve mobil operatör beyaz listelerini hız düşüşü olmadan ve sıfır etkinlik kaydıyla aşmak için tasarlanmıştır.
-{{< /hextra/hero-subtitle >}}
-</div>
-
-<div class="volny-hero-actions not-prose">
-  {{< hextra/hero-button text="İstemciyi İndir" link="/tr/download/" >}}
-  <a href="https://t.me/volnyvpn_bot" target="_blank" rel="noreferrer" class="volny-btn-secondary">
-    <span>Telegram'da Anahtar Al</span>
-    <span>→</span>
-  </a>
-</div>
-
-<div class="volny-spec-strip not-prose">
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Protokol Yığını</div>
-    <div class="volny-spec-value">VLESS-Reality · Hysteria 2 · AWG</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Değiştirilemez İşletim Sistemi</div>
-    <div class="volny-spec-value">Fedora CoreOS &amp; Flatcar RAM</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">7 Doğrudan Lokasyon</div>
-    <div class="volny-spec-value">SE · FI · PL · DE · KZ · TR · US</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Kurulum Süresi</div>
-    <div class="volny-spec-value">Otomatik Sub-URL ile &lt; 60 sn</div>
-  </div>
-</div>
-
-{{< hextra/feature-grid cols="3" >}}
-  {{< hextra/feature-card
-    title="Gizli Anti-DPI ve Beyaz Liste Aşma"
-    icon="shield-check"
-    link="/tr/docs/"
-    subtitle="Trafiğiniz standart HTTPS/TLS 1.3 ve QUIC akışlarıyla (**VLESS-Reality**, **Hysteria 2**, **AmneziaWG-ready**) kusursuzca harmanlanarak operatör engellerini aşar."
-  >}}
-  {{< hextra/feature-card
-    title="Değiştirilemez Disksiz (Zero-Disk) Düğümler"
-    icon="server"
-    link="/tr/docs/"
-    subtitle="Salt okunur **Fedora CoreOS** ve **Flatcar Linux** konteynerlerinde yalnızca RAM üzerinde çalışır; barındırma sağlayıcıları iş yüklerini inceleyemez, sıfır log tutulur."
-  >}}
-  {{< hextra/feature-card
-    title="Düşük Gecikmeli Edge Yönlendirme"
-    icon="globe-alt"
-    link="/tr/docs/"
-    subtitle="**Stockholm, Helsinki, Varşova, Frankfurt, Almatı, İstanbul ve ABD Doğu** üzerinden doğrudan rotalarla akıcı 4K yayın, sesli görüşme ve oyun performansı."
-  >}}
-  {{< hextra/feature-card
-    title="Tüm Cihazlar İçin Tek Abonelik Bağlantısı"
-    icon="refresh"
-    link="/tr/docs/"
-    subtitle="Otomatik güncellenen abonelik bağlantıları (`sub-url`) sayesinde sunucu rotasyonları yeniden yapılandırma gerektirmeden anında senkronize olur."
-  >}}
-  {{< hextra/feature-card
-    title="60 Saniyede 3 Tıkla Kurulum"
-    icon="lightning-bolt"
-    link="/tr/download/"
-    subtitle="**Windows, iOS, Android, macOS ve Linux** üzerinde yerel VolnyVPN beta istemcisi veya Hiddify, v2rayTun ve Streisand için tek tıkla aktarım ile anında çalışır."
-  >}}
-  {{< hextra/feature-card
-    title="Zahmetsiz Küresel ve Yerel Ödemeler"
-    icon="credit-card"
-    link="/tr/docs/billing/"
-    subtitle="**Telegram Stars** (SBP uyumlu), **TON / USDT** kripto para veya uluslararası banka/kredi kartlarıyla (**Stripe**) saniyeler içinde ödeme yapın."
-  >}}
-{{< /hextra/feature-grid >}}
-
-<div class="volny-steps-section mt-16">
-  <h2 class="not-prose hx:text-2xl hx:font-bold hx:tracking-tight hx:mb-4 hx:text-gray-900 hx:dark:text-gray-100">Üç Adımda Engelsiz Bağlantı</h2>
-</div>
-
-{{< cards cols="3" >}}
-  {{< card link="/tr/docs/" title="1. 60 Saniyede Hızlı Başlangıç" subtitle="@volnyvpn_bot üzerinden kişisel sub-url bağlantınızı alın ve hemen bağlanın." icon="lightning-bolt" >}}
-  {{< card link="/tr/download/" title="2. İndirme ve Tek Tıkla Aktarım" subtitle="VolnyVPN yerel beta istemcisi veya v2rayTun, Hiddify ve Streisand için tek tıkla kurulum." icon="download" >}}
-  {{< card link="/tr/docs/billing/" title="3. Paketler ve Anında Aktivasyon" subtitle="Telegram Stars, TON/USDT veya Stripe ile aynı anda 5 cihaza kadar kullanım." icon="credit-card" >}}
-{{< /cards >}}

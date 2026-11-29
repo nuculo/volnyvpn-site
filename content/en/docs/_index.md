@@ -15,7 +15,7 @@ Open [**@volnyvpn_bot**](https://t.me/volnyvpn_bot) in Telegram and tap **Start*
 
 ### Step 2: Install the App for Your Device
 
-Visit the [**Download Hub**](/download/) and install the VolnyVPN Native Beta or a recommended 1-click compatible client (**v2rayTun** on iOS/Android/macOS, **Hiddify** on Windows/Linux). Tap the **Add to App** button directly inside `@volnyvpn_bot`—or paste your `sub-url` once via **Add Profile from Clipboard**.
+Visit the [**Download Hub**](/download/) and install the VolnyVPN Native Beta or a recommended 1-click compatible client (**v2rayTun** on iOS/Android/macOS, **Hiddify** on Windows/Linux). Tap the **Add to App** button directly inside `@volnyvpn_bot`, or paste your `sub-url` once via **Add Profile from Clipboard**.
 
 ### Step 3: Select Automatic or Stealth Mode & Tap Connect
 
@@ -24,7 +24,7 @@ Tap the central **Connect** button. Your client automatically pings available Vo
 {{% /steps %}}
 
 {{< callout type="warning" >}}
-**Keep your `sub-url` private.** Your subscription URL acts as your personal bearer credential across your device allowance. Never paste it into public forums or unredacted screenshots—if exposed, rotate it immediately in [`@volnyvpn_bot`](https://t.me/volnyvpn_bot) under **My Key → Reissue Link**.
+**Keep your `sub-url` private.** Your subscription URL acts as your personal key across your device allowance. Never paste it into public forums or unredacted screenshots. If exposed, rotate it immediately in [`@volnyvpn_bot`](https://t.me/volnyvpn_bot) under **My Key → Reissue Link**.
 {{< /callout >}}
 
 ## Platform & Architecture Guides

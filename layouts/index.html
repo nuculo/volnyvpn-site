@@ -1,0 +1,317 @@
+{{ define "main" }}
+  {{- /* Keep Hextra mobile drawer working while suppressing duplicate footer switches */ -}}
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+  </div>
+  {{- .Store.Set "enableFooterSwitches" false -}}
+
+  {{- $p := .Params -}}
+  {{- $logoUrl := ("images/logo.svg" | relURL) -}}
+  {{- $downloadUrl := (relLangURL "download/") -}}
+  {{- $docsUrl := (relLangURL "docs/") -}}
+  {{- $billingUrl := (relLangURL "docs/billing/") -}}
+
+  <main id="content" class="vp-home not-prose">
+    <!-- 1. ASYMMETRIC SPLIT HERO -->
+    <section class="vp-section vp-hero-section">
+      <div class="vp-container vp-hero-grid">
+        <div class="vp-hero-copy">
+          <h1 class="vp-h1">{{ $p.hero.headline }}</h1>
+          <p class="vp-lead">{{ $p.hero.subtitle }}</p>
+
+          <div class="vp-cta-row">
+            <a href="{{ $downloadUrl }}" class="vp-btn vp-btn-primary">
+              <span>{{ $p.hero.primaryCta }}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://t.me/volnyvpn_bot" target="_blank" rel="noreferrer" class="vp-btn vp-btn-secondary">
+              <span>{{ $p.hero.secondaryCta }}</span>
+            </a>
+          </div>
+
+          <div class="vp-os-strip" aria-label="Supported platforms">
+            <span>Windows</span>
+            <span class="vp-dot">·</span>
+            <span>iOS</span>
+            <span class="vp-dot">·</span>
+            <span>Android</span>
+            <span class="vp-dot">·</span>
+            <span>macOS</span>
+            <span class="vp-dot">·</span>
+            <span>Linux</span>
+          </div>
+        </div>
+
+        <!-- Interactive VolnyVPN Client UI Card -->
+        <div class="vp-hero-visual">
+          <div class="vp-client" id="vp-client-demo">
+            <div class="vp-client-titlebar">
+              <div class="vp-window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="vp-client-brand">
+                <img src="{{ $logoUrl }}" alt="" width="16" height="16" />
+                <span>VolnyVPN</span>
+                <span class="vp-client-ver">v0.2</span>
+              </div>
+              <span class="vp-client-tun">TUN</span>
+            </div>
+
+            <div class="vp-client-status">
+              <div class="vp-status-left">
+                <span class="vp-status-dot"></span>
+                <div>
+                  <div class="vp-status-title">{{ $p.client.statusConnected }}</div>
+                  <div class="vp-status-meta">
+                    {{- $firstRoute := index $p.client.routes 0 -}}
+                    <span id="vp-active-city">{{ $firstRoute.label }}</span>
+                    <span>·</span>
+                    <span id="vp-active-ping" class="vp-mono-accent">{{ $firstRoute.ping }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="vp-status-timer" id="vp-session-timer">02:14:38</div>
+            </div>
+
+            <div class="vp-proto-bar" role="group" aria-label="{{ $p.client.transportLabel }}">
+              <span class="vp-proto-caption">{{ $p.client.transportLabel }}</span>
+              <div class="vp-proto-seg">
+                <button type="button" class="vp-proto-btn is-active" data-proto="reality" data-spec="TCP :443 · TLS 1.3 + XTLS-Vision">
+                  VLESS-Reality
+                </button>
+                <button type="button" class="vp-proto-btn" data-proto="hy2" data-spec="UDP :443 · HTTP/3 QUIC">
+                  Hysteria 2
+                </button>
+              </div>
+            </div>
+
+            <div class="vp-proto-detail" id="vp-proto-spec">TCP :443 · TLS 1.3 + XTLS-Vision</div>
+
+            <div class="vp-route-label">{{ $p.client.routeLabel }}</div>
+            <div class="vp-route-list" role="tablist" aria-label="{{ $p.client.routeLabel }}">
+              {{- range $idx, $r := $p.client.routes }}
+              <button type="button" role="tab" aria-selected="{{ if eq $idx 0 }}true{{ else }}false{{ end }}" class="vp-route-btn{{ if eq $idx 0 }} is-active{{ end }}" data-city="{{ $r.label }}" data-ping="{{ $r.ping }}">
+                <span class="vp-route-name"><span class="vp-code">{{ $r.code }}</span> {{ $r.city }}</span>
+                <span class="vp-route-ping">{{ $r.ping }}</span>
+              </button>
+              {{- end }}
+            </div>
+
+            <div class="vp-client-footer">
+              <span>{{ $p.client.footerLeft }}</span>
+              <span class="vp-mono-muted">{{ $p.client.footerRight }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HOW IT BEATS BLOCKS (2-COLUMN EDITORIAL CONTRAST + COMPACT ENGINEER SPEC) -->
+    <section class="vp-section vp-border-top">
+      <div class="vp-container">
+        <div class="vp-section-head">
+          <h2 class="vp-h2">{{ $p.compare.title }}</h2>
+          <p class="vp-sub">{{ $p.compare.subtitle }}</p>
+        </div>
+
+        <div class="vp-compare-grid">
+          <div class="vp-compare-col vp-compare-legacy">
+            <div class="vp-compare-header">
+              <span class="vp-tag-muted">{{ $p.compare.legacyTag }}</span>
+              <h3>{{ $p.compare.legacyTitle }}</h3>
+            </div>
+            <ul class="vp-compare-list">
+              {{- range $p.compare.legacyItems }}
+              <li>
+                <span class="vp-mark vp-mark-no" aria-hidden="true">×</span>
+                <div>
+                  <strong>{{ .lead }}</strong>
+                  <p>{{ .body }}</p>
+                </div>
+              </li>
+              {{- end }}
+            </ul>
+          </div>
+
+          <div class="vp-compare-col vp-compare-volny">
+            <div class="vp-compare-header">
+              <span class="vp-tag-accent">{{ $p.compare.volnyTag }}</span>
+              <h3>{{ $p.compare.volnyTitle }}</h3>
+            </div>
+            <ul class="vp-compare-list">
+              {{- range $p.compare.volnyItems }}
+              <li>
+                <span class="vp-mark vp-mark-yes" aria-hidden="true">✓</span>
+                <div>
+                  <strong>{{ .lead }}</strong>
+                  <p>{{ .body }}</p>
+                </div>
+              </li>
+              {{- end }}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Compact Technical Bar for Engineers -->
+        <div class="vp-eng-bar">
+          <div class="vp-eng-title">{{ $p.compare.engTitle }}</div>
+          <p class="vp-eng-text">{{ $p.compare.engBody }}</p>
+          <a href="{{ $docsUrl }}" class="vp-inline-link">{{ $p.compare.engLink }} →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LIVE EDGE LOCATIONS TABLE -->
+    <section class="vp-section vp-border-top">
+      <div class="vp-container">
+        <div class="vp-section-head vp-head-split">
+          <div>
+            <h2 class="vp-h2">{{ $p.locations.title }}</h2>
+            <p class="vp-sub">{{ $p.locations.subtitle }}</p>
+          </div>
+          <span class="vp-mono-note">{{ $p.locations.note }}</span>
+        </div>
+
+        <div class="vp-table-wrap">
+          <table class="vp-table">
+            <thead>
+              <tr>
+                <th>{{ $p.locations.colCity }}</th>
+                <th>{{ $p.locations.colCode }}</th>
+                <th>{{ $p.locations.colPing }}</th>
+                <th>{{ $p.locations.colBestFor }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{- range $p.locations.rows }}
+              <tr>
+                <td class="vp-td-city">
+                  <span class="vp-live-pip" aria-hidden="true"></span>
+                  <span>{{ .city }}</span>
+                </td>
+                <td><code class="vp-region-code">{{ .code }}</code></td>
+                <td class="vp-td-ping">{{ .ping }}</td>
+                <td class="vp-td-use">{{ .use }}</td>
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TRANSPARENT PRICING & INSTANT PAYMENT BLOCK -->
+    <section class="vp-section vp-border-top" id="pricing">
+      <div class="vp-container">
+        <div class="vp-section-head">
+          <h2 class="vp-h2">{{ $p.pricing.title }}</h2>
+          <p class="vp-sub">{{ $p.pricing.subtitle }}</p>
+        </div>
+
+        <div class="vp-pricing-grid">
+          {{- range $p.pricing.plans }}
+          <div class="vp-plan{{ if .featured }} vp-plan-featured{{ end }}">
+            <div class="vp-plan-top">
+              <div class="vp-plan-row">
+                <span class="vp-plan-name">{{ .name }}</span>
+                {{- with .badge }}<span class="vp-plan-badge">{{ . }}</span>{{ end -}}
+              </div>
+              <div class="vp-plan-price">
+                <span class="vp-price-val">{{ .price }}</span>
+                {{- with .period }}<span class="vp-price-per">{{ . }}</span>{{ end -}}
+              </div>
+              <p class="vp-plan-desc">{{ .desc }}</p>
+            </div>
+            <div class="vp-plan-bottom">
+              <div class="vp-plan-meta">{{ .devices }}</div>
+              <a href="https://t.me/volnyvpn_bot" target="_blank" rel="noreferrer" class="vp-btn {{ if .featured }}vp-btn-primary{{ else }}vp-btn-outline{{ end }} vp-btn-full">
+                {{ .cta }}
+              </a>
+            </div>
+          </div>
+          {{- end }}
+        </div>
+
+        <div class="vp-pay-strip">
+          <div class="vp-pay-trial">
+            <strong>{{ $p.pricing.trialTitle }}</strong>
+            <span>{{ $p.pricing.trialText }}</span>
+          </div>
+          <div class="vp-pay-methods">
+            <span class="vp-pay-label">{{ $p.pricing.payLabel }}</span>
+            <span class="vp-pay-chip">Telegram Stars / SBP</span>
+            <span class="vp-pay-chip">TON &amp; USDT</span>
+            <span class="vp-pay-chip">Stripe (Visa / Mastercard)</span>
+            <a href="{{ $billingUrl }}" class="vp-inline-link">{{ $p.pricing.payDetailsLink }} →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMPACT 4-ITEM ACCORDION FAQ -->
+    <section class="vp-section vp-border-top vp-faq-section">
+      <div class="vp-container vp-faq-layout">
+        <div class="vp-faq-intro">
+          <h2 class="vp-h2">{{ $p.faq.title }}</h2>
+          <p class="vp-sub">{{ $p.faq.subtitle }}</p>
+          <a href="{{ $docsUrl }}" class="vp-inline-link">{{ $p.faq.docsLink }} →</a>
+        </div>
+
+        <div class="vp-faq-list">
+          {{- range $idx, $item := $p.faq.items }}
+          <details class="vp-faq-item"{{ if eq $idx 0 }} open{{ end }}>
+            <summary>{{ $item.q }}</summary>
+            <div class="vp-faq-ans">
+              <p>{{ $item.a }}</p>
+            </div>
+          </details>
+          {{- end }}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.getElementById("vp-client-demo");
+      if (!root) return;
+
+      var cityEl = document.getElementById("vp-active-city");
+      var pingEl = document.getElementById("vp-active-ping");
+      var specEl = document.getElementById("vp-proto-spec");
+      var timerEl = document.getElementById("vp-session-timer");
+
+      var routeBtns = root.querySelectorAll(".vp-route-btn");
+      routeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          routeBtns.forEach(function (b) {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          if (cityEl) cityEl.textContent = btn.getAttribute("data-city");
+          if (pingEl) pingEl.textContent = btn.getAttribute("data-ping");
+        });
+      });
+
+      var protoBtns = root.querySelectorAll(".vp-proto-btn");
+      protoBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          protoBtns.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          if (specEl) specEl.textContent = btn.getAttribute("data-spec");
+        });
+      });
+
+      var secs = 2 * 3600 + 14 * 60 + 38;
+      setInterval(function () {
+        secs += 1;
+        var h = String(Math.floor(secs / 3600)).padStart(2, "0");
+        var m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
+        var s = String(secs % 60).padStart(2, "0");
+        if (timerEl) timerEl.textContent = h + ":" + m + ":" + s;
+      }, 1000);
+    })();
+  </script>
+{{ end }}

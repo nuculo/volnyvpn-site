@@ -5,7 +5,7 @@ weight: 3
 description: "Set up VolnyVPN on iPhone, iPad, and Android in under a minute using 1-click deep links, battery exemptions, and LTE/5G carrier tuning."
 ---
 
-Mobile networks apply the strictest Deep Packet Inspection (DPI), SNI filtering, and carrier-grade NAT/whitelist policies. VolnyVPN's mobile profiles include both **VLESS-Reality** (TLS camouflage) and **Hysteria 2** (high-speed loss-resilient UDP) so your phone stays connected seamlessly across Wi-Fi and LTE/5G handoffs.
+Mobile networks apply strict Deep Packet Inspection (DPI), SNI filtering, and CGNAT allowlist rules. VolnyVPN's mobile profiles include both **VLESS-Reality** (TLS camouflage) and **Hysteria 2** (high-speed loss-resilient UDP) so your phone stays connected across Wi-Fi and LTE/5G handoffs.
 
 ## Quick Setup by Mobile OS
 
@@ -57,7 +57,7 @@ Manufacturers such as Xiaomi (HyperOS/MIUI), Samsung (One UI), Honor, Realme, an
 ## Carrier LTE / 5G Optimization Tips
 
 {{< callout type="important" >}}
-**Stuck on mobile data while Wi-Fi works fine?** Some mobile carriers temporarily enforce strict **CIDR/SNI whitelists** on cellular towers. Switch your active profile node to a **Stealth Whitelist-Bypass (`Reality TCP`)** endpoint—see our [**Connection Modes & Whitelist Bypass**](/docs/bypass-modes/) guide.
+**Stuck on mobile data while Wi-Fi works fine?** Some mobile carriers temporarily enforce strict **CIDR/SNI whitelists** on cellular towers. Switch your active profile node to a **Stealth Whitelist-Bypass (`Reality TCP`)** endpoint; see our [**Connection Modes & Whitelist Bypass**](/docs/bypass-modes/) guide.
 {{< /callout >}}
 
 - **Disable iCloud Private Relay / Browser Secure DNS Overlaps:** On iOS, running iCloud Private Relay simultaneously with a full-tunnel VPN causes double-encapsulation latency spikes. VolnyVPN already encrypts all DNS queries inside the tunnel.

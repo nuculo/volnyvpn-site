@@ -5,7 +5,7 @@ weight: 5
 description: "Understand VolnyVPN's anti-DPI transport stack: Stealth VLESS-Reality TCP, High-Speed Hysteria 2 UDP, and AmneziaWG-ready tunnels."
 ---
 
-Modern censorship firewalls no longer just block IP addresses—they perform **stateful Deep Packet Inspection (DPI)**, throttle unrecognized **UDP/QUIC** flows, actively probe suspected proxy ports, and enforce **SNI/CIDR whitelists** on mobile towers.
+Modern censorship firewalls no longer just block IP addresses. They run **stateful Deep Packet Inspection (DPI)**, throttle unrecognized **UDP/QUIC** flows, actively probe suspected proxy ports, and enforce **SNI/CIDR whitelists** on mobile towers.
 
 VolnyVPN bundles complementary transport protocols inside a single auto-updating `sub-url` so you can switch modes in one tap without changing subscriptions.
 
@@ -32,7 +32,7 @@ Traditional VPNs (OpenVPN, plain WireGuard, Shadowsocks) expose distinctive hand
 ### Why Hysteria 2 Crushes ISP Throttling & Lossy Wi-Fi
 Standard TCP slows down drastically whenever an international backbone link drops even 1% of packets. Meanwhile, ISPs frequently rate-limit standard WireGuard or raw QUIC headers.
 
-- **HTTP/3 Masquerading + Salamander Obfuscation:** Wraps encrypted datagrams so middleboxes see standard web HTTP/3 traffic—or scrambled high-entropy UDP immune to signature matching.
+- **HTTP/3 Masquerading + Salamander Obfuscation:** Wraps encrypted datagrams so middleboxes see standard web HTTP/3 traffic or scrambled high-entropy UDP immune to signature matching.
 - **Congestion Control Tuned for Real Links:** Maintains steady throughput across transatlantic or trans-Eurasian hops without sawtooth speed collapses.
 - **Note:** If a corporate firewall or mobile carrier blocks **all** UDP ports (`:443` included), fall back to **Stealth TCP (`VLESS-Reality`)**.
   {{< /tab >}}
@@ -47,7 +47,7 @@ Every VolnyVPN subscription grants access to our low-latency multi-homed edge fo
 | **Stockholm, Sweden** | `SE` | Ultra-low Nordic/Baltic latency (< 18–30 ms from Northern/Eastern Europe), Tier-1 Telia/Arelion peering. |
 | **Helsinki, Finland** | `FI` | Shortest optical path for Northern regions; rock-solid streaming and developer tooling access. |
 | **Warsaw, Poland** | `PL` | Low-ping Central European gaming, voice calls, and low-jitter cloud API access. |
-| **Frankfurt, Germany** | `DE` | DE-CIX European internet exchange hub—ideal for global SaaS, AI APIs, and financial terminals. |
+| **Frankfurt, Germany** | `DE` | DE-CIX European internet exchange hub for global SaaS, AI APIs, and financial terminals. |
 | **Almaty, Kazakhstan** | `KZ` | Optimal Central Asian routing and low-latency regional connectivity. |
 | **Istanbul, Türkiye** | `TR` | Fast Southern Europe / Caucasus / MENA gateway with direct regional peering. |
 | **US East (Virginia / NY)** | `US` | Native US IP egress for US-only AI platforms, media libraries, and cloud workloads. |

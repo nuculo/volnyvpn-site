@@ -1,0 +1,21 @@
+{{- /* Clean site-wide footer without duplicate bottom language/theme switchers */ -}}
+{{- $copyright := (T "copyright") | default "© 2026 Nuculo Incorporated." -}}
+{{- $logoUrl := ("images/logo.svg" | relURL) -}}
+
+<footer class="hextra-footer vp-site-footer hx:print:bg-transparent">
+  <div class="vp-footer-inner hextra-max-footer-width hx:mx-auto hx:px-6">
+    <div class="vp-footer-top">
+      <a href="{{ .Site.Home.RelPermalink }}" class="vp-footer-brand">
+        <img src="{{ $logoUrl }}" alt="VolnyVPN" width="22" height="22" />
+        <span>VolnyVPN</span>
+      </a>
+      <nav class="vp-footer-links" aria-label="Footer">
+        <a href="{{ relLangURL "docs/" }}">{{ or (T "navDocs") "Docs" }}</a>
+        <a href="{{ relLangURL "download/" }}">{{ or (T "navDownload") "Download" }}</a>
+        <a href="{{ relLangURL "docs/billing/" }}">{{ or (T "navBilling") "Pricing / Billing" }}</a>
+        <a href="https://t.me/volnyvpn_bot" target="_blank" rel="noreferrer">@volnyvpn_bot</a>
+      </nav>
+    </div>
+    <div class="vp-footer-copy">{{ $copyright | markdownify }}</div>
+  </div>
+</footer>

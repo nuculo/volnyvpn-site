@@ -8,7 +8,7 @@ description: "Technical security architecture of VolnyVPN's immutable Fedora Cor
 ## Security & Privacy Architecture
 
 ### Why does VolnyVPN run on immutable Fedora CoreOS & Flatcar Linux nodes?
-Conventional VPN providers deploy mutable Ubuntu/Debian virtual machines with persistent ext4/XFS disks, SSH root logins, and `/var/log` rotation—leaving forensic artifacts if a datacenter rack is seized or inspected.
+Conventional VPN providers deploy mutable Ubuntu/Debian virtual machines with persistent ext4/XFS disks, SSH root logins, and `/var/log` rotation, leaving forensic artifacts if a datacenter rack is seized or inspected.
 
 VolnyVPN edge relays are provisioned declaratively via **Ignition / Butane** onto **Fedora CoreOS** and **Flatcar Container Linux**:
 - **Read-Only Root Filesystem (`/usr`):** System binaries are cryptographically verified (`dm-verity` / OSTree) and immutable at runtime.
@@ -16,7 +16,7 @@ VolnyVPN edge relays are provisioned declaratively via **Ignition / Butane** ont
 - **Provider-Blind Workloads:** No browsing history, DNS queries, destination IPs, or session timestamps are ever written to block storage.
 
 ### How does VolnyVPN prevent DNS & WebRTC leaks?
-When connected in **TUN Mode**, your client intercepts all local DNS queries (`:53`) and forwards them **inside the encrypted VPN tunnel** over **DNS-over-HTTPS (DoH) / DNS-over-TLS (DoT)** resolvers located at the exit edge—never to your local ISP's DNS servers. IPv6 leaks are prevented via strict dual-stack tunnel routing or IPv6 block rules when an upstream network lacks native IPv6.
+When connected in **TUN Mode**, your client intercepts all local DNS queries (`:53`) and forwards them **inside the encrypted VPN tunnel** over **DNS-over-HTTPS (DoH) / DNS-over-TLS (DoT)** resolvers located at the exit edge, never to your local ISP's DNS servers. IPv6 leaks are prevented via strict dual-stack tunnel routing or IPv6 block rules when an upstream network lacks native IPv6.
 
 ---
 
@@ -33,7 +33,7 @@ When connected in **TUN Mode**, your client intercepts all local DNS queries (`:
   {{< tab name="Handshake / TLS Errors" >}}
 **Symptom:** Logs display `tls: bad record MAC`, `reality: invalid auth`, or immediate `EOF`.
 
-1. **Synchronize Device Time (`NTP`):** VLESS-Reality cryptographically binds timestamps to prevent replay attacks. Enable **Set time automatically** in Windows, macOS, iOS, or Android settings—even a 90-second clock drift causes instant rejection.
+1. **Synchronize Device Time (`NTP`):** VLESS-Reality cryptographically binds timestamps to prevent replay attacks. Enable **Set time automatically** in Windows, macOS, iOS, or Android settings; even a 90-second clock drift causes instant rejection.
 2. **Disable Antivirus "HTTPS Scanning":** Third-party desktop suites (Kaspersky, Avast, ESET, Bitdefender) inject local root CAs to Man-in-the-Middle port `:443`, breaking Reality's authentic TLS handshake. Exclude the VPN client executable from *Encrypted Connection Scanning*.
   {{< /tab >}}
   {{< tab name="Slow Speeds or Buffering" >}}
@@ -46,5 +46,5 @@ When connected in **TUN Mode**, your client intercepts all local DNS queries (`:
 ## Safe Diagnostic Reporting
 
 {{< callout type="warning" >}}
-**Never share raw `sub-url` links or full JSON exports.** When contacting support via [`@volnyvpn_bot`](https://t.me/volnyvpn_bot), always redact your subscription URL and UUID—share only your client version, OS, ISP/carrier name, and selected edge city (e.g., *"Android 16 · v2rayTun · LTE · Frankfurt Reality"*).
+**Never share raw `sub-url` links or full JSON exports.** When contacting support via [`@volnyvpn_bot`](https://t.me/volnyvpn_bot), always redact your subscription URL and UUID. Share only your client version, OS, ISP/carrier name, and selected edge city (e.g., *"Android 16 · v2rayTun · LTE · Frankfurt Reality"*).
 {{< /callout >}}

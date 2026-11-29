@@ -72,5 +72,5 @@ Power users and remote devboxes can consume VolnyVPN profiles directly with `sin
 
 ## DNS & `systemd-resolved` Tips on Linux
 
-- Ensure `/dev/net/tun` is present (`ls -l /dev/net/tun` — standard on all desktop kernels; on LXC/Proxmox containers, enable `lxc.cgroup2.devices.allow: c 10:200 rwm`).
+- Ensure `/dev/net/tun` is present (`ls -l /dev/net/tun`, standard on all desktop kernels; on LXC/Proxmox containers, enable `lxc.cgroup2.devices.allow: c 10:200 rwm`).
 - VolnyVPN TUN profiles enable `auto_route` and `strict_route` with encrypted DNS hijack so `systemd-resolved` never leaks plaintext UDP `:53` queries to your local ISP gateway.

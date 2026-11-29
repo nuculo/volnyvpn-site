@@ -36,7 +36,7 @@ toc: true
         <span class="volny-pill">iOS 15+ / iPadOS</span>
       </div>
       <p style="font-size:0.9rem;opacity:0.85;margin-bottom:1rem;">
-        Нативный системный туннель Apple Network Extension с бесшовным переходом Wi-Fi ↔ LTE/5G, маскировкой VLESS-Reality и ускорением Hysteria 2.
+        Нативный системный туннель Apple Network Extension с быстрым переключением Wi-Fi ↔ LTE/5G, маскировкой VLESS-Reality и ускорением Hysteria 2.
       </p>
     </div>
     <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.88rem;">

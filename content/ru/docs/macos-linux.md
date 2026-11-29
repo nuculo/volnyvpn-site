@@ -43,7 +43,7 @@ VolnyVPN стабильно работает на компьютерах **Mac (
    sudo apt update && sudo apt install -y libayatana-appindicator3-1 libfuse2 iproute2
    ```
 3. **Системный прокси против TUN в Linux:**
-   - **Системный прокси** автоматически прописывает параметры в GNOME (`gsettings` / `org.gnome.system.proxy`) без прав `root` — подходит для браузеров и мессенджеров.
+   - **Системный прокси** автоматически прописывает параметры в GNOME (`gsettings` / `org.gnome.system.proxy`) без прав `root`, что удобно для браузеров и мессенджеров.
    - **Режим TUN** поднимает виртуальный интерфейс `tun0` для всей системы. Чтобы ядро не запрашивало пароль `sudo` при каждом запуске, один раз выдайте бинарному файлу привилегию `CAP_NET_ADMIN`:
      ```bash
      sudo setcap cap_net_admin,cap_net_bind_service=+ep ./volnyvpn-core

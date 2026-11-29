@@ -1,100 +1,151 @@
 ---
-title: "VolnyVPN — VPN de Alta Velocidade Resistente à Censura"
-layout: hextra-home
-description: "Projetada pela Nuculo Incorporated para contornar inspeção DPI, limitação QUIC e listas brancas de provedores sem perda de velocidade."
+title: "VolnyVPN: VPN Rápida para Redes Restritas"
+description: "Vídeo em 4K, chamadas e ferramentas de trabalho no Wi-Fi e em redes móveis LTE/5G com bloqueios. Zero registros de atividade e até 5 dispositivos por link."
+
+hero:
+  headline: "Uma VPN que continua funcionando quando as redes móveis bloqueiam tudo."
+  subtitle: "Assista ao YouTube em 4K, faça chamadas de voz e vídeo sem quedas e use suas ferramentas de trabalho na velocidade máxima. Um único link conecta até 5 dispositivos com zero registros de atividade."
+  primaryCta: "Baixar para Windows e Celular"
+  secondaryCta: "Obter chave no @volnyvpn_bot"
+
+client:
+  statusConnected: "Conectado"
+  transportLabel: "Protocolo"
+  routeLabel: "Local de saída"
+  footerLeft: "0 logs · Nó apenas em RAM"
+  footerRight: "Auto-sync sub-url"
+  routes:
+    - code: "SE"
+      city: "Estocolmo"
+      label: "Estocolmo, SE"
+      ping: "22 ms"
+    - code: "FI"
+      city: "Helsinque"
+      label: "Helsinque, FI"
+      ping: "16 ms"
+    - code: "PL"
+      city: "Varsóvia"
+      label: "Varsóvia, PL"
+      ping: "28 ms"
+    - code: "DE"
+      city: "Frankfurt"
+      label: "Frankfurt, DE"
+      ping: "39 ms"
+    - code: "KZ"
+      city: "Almaty"
+      label: "Almaty, KZ"
+      ping: "34 ms"
+
+compare:
+  title: "Por que VPNs comuns param de conectar e como a VolnyVPN continua ativa"
+  subtitle: "Operadoras inspecionam cabeçalhos de pacotes em tempo real. Em vez de protocolos VPN fáceis de bloquear, a VolnyVPN disfarça o tráfego como navegação HTTPS comum."
+  legacyTag: "VPNs comuns"
+  legacyTitle: "WireGuard, OpenVPN e IPSec padrão"
+  legacyItems:
+    - lead: "Detectadas em segundos"
+      body: "Assinaturas fixas de pacotes são bloqueadas imediatamente pelos equipamentos DPI da operadora."
+    - lead: "Travadas no 4G e 5G móvel"
+      body: "Redes celulares limitam portas UDP e aplicam listas brancas rígidas nas torres."
+    - lead: "Troca manual de arquivos"
+      body: "Cada IP bloqueado obriga você a baixar e importar novos arquivos estáticos em cada aparelho."
+    - lead: "Servidores com logs em disco"
+      body: "Máquinas virtuais comuns mantêm discos persistentes onde registros do sistema se acumulam."
+  volnyTag: "VolnyVPN"
+  volnyTitle: "Transporte furtivo TLS 1.3 e HTTP/3"
+  volnyItems:
+    - lead: "Idêntico ao tráfego HTTPS de navegadores"
+      body: "VLESS-Reality e Hysteria 2 usam a porta 443 como qualquer sessão web TLS 1.3 e HTTP/3."
+    - lead: "Pronta para redes móveis rígidas"
+      body: "Alterne com um toque entre TCP furtivo para dados móveis e UDP rápido para fibra óptica."
+    - lead: "Um link que atualiza sozinho"
+      body: "Importe sua sub-url uma única vez; novas rotas e portas sincronizam automaticamente."
+    - lead: "Servidores somente leitura em RAM"
+      body: "Os nós rodam direto na memória RAM sem gravar logs em disco nos datacenters."
+  engTitle: "Para engenheiros de rede"
+  engBody: "Os servidores executam imagens imutáveis do Fedora CoreOS e Flatcar Container Linux em tmpfs RAM com verificação dm-verity e logs desativados. Suporte nativo a VLESS-Reality (XTLS-Vision), Hysteria 2 e AmneziaWG."
+  engLink: "Ler documentação técnica"
+
+locations:
+  title: "Localizações diretas"
+  subtitle: "Todas as 7 regiões estão incluídas em qualquer plano, sem franquia de dados."
+  note: "Latência típica medida a partir da Europa"
+  colCity: "Localização"
+  colCode: "Região"
+  colPing: "Ping típico"
+  colBestFor: "Melhor uso"
+  rows:
+    - city: "Helsinque, Finlândia"
+      code: "FI-HEL"
+      ping: "14 - 22 ms"
+      use: "Menor latência para Norte e Leste Europeu, chamadas e vídeo 4K"
+    - city: "Estocolmo, Suécia"
+      code: "SE-ARN"
+      ping: "18 - 28 ms"
+      use: "Rotas diretas Tier-1 e redes móveis com listas brancas"
+    - city: "Varsóvia, Polônia"
+      code: "PL-WAW"
+      ping: "24 - 34 ms"
+      use: "Jogos online estáveis, chamadas de voz e serviços em nuvem"
+    - city: "Frankfurt, Alemanha"
+      code: "DE-FRA"
+      ping: "34 - 45 ms"
+      use: "Hub DE-CIX para ferramentas de IA, GitHub, APIs e streaming"
+    - city: "Almaty, Cazaquistão"
+      code: "KZ-ALA"
+      ping: "28 - 42 ms"
+      use: "Roteamento rápido para Ásia Central"
+    - city: "Istambul, Turquia"
+      code: "TR-IST"
+      ping: "35 - 50 ms"
+      use: "Conexão direta para Sul da Europa, Cáucaso e Mediterrâneo"
+    - city: "Leste dos EUA (Virgínia / NY)"
+      code: "US-IAD"
+      ping: "105 - 125 ms"
+      use: "Plataformas de IA dos EUA, catálogos de mídia e apps em nuvem"
+
+pricing:
+  title: "Preços diretos, sem cadastro no site"
+  subtitle: "Não pedimos e-mail nem telefone. Sua chave é gerada na hora dentro do Telegram."
+  plans:
+    - name: "1 Mês"
+      price: "$4.90"
+      period: "/ mês"
+      desc: "Velocidade total nas 7 regiões sem limite de tráfego. Ótimo para viagens ou testes."
+      devices: "Até 5 dispositivos no mesmo link"
+      cta: "Obter chave de 1 mês"
+      featured: false
+    - name: "6 Meses"
+      badge: "Popular"
+      price: "$3.90"
+      period: "/ mês"
+      desc: "Cobrado a cada 6 meses ($23.40). Atualização automática de rotas e nós Stealth TCP."
+      devices: "Até 5 dispositivos no mesmo link"
+      cta: "Obter chave de 6 meses"
+      featured: true
+    - name: "1 Ano"
+      badge: "Economize 35%"
+      price: "$3.20"
+      period: "/ mês"
+      desc: "Cobrado anualmente ($38.40). Configure uma vez no celular, notebook e PC."
+      devices: "Até 5 dispositivos no mesmo link"
+      cta: "Obter chave anual"
+      featured: false
+  trialTitle: "Quer testar na sua internet antes?"
+  trialText: "Inicie o @volnyvpn_bot no Telegram para pegar uma chave de teste e validar a velocidade em 60 segundos."
+  payLabel: "Formas de pagamento:"
+  payDetailsLink: "Regras de pagamento e aparelhos"
+
+faq:
+  title: "Perguntas frequentes"
+  subtitle: "Respostas diretas sobre redes móveis, limite de aparelhos, pagamentos e privacidade."
+  docsLink: "Guias completos de configuração"
+  items:
+    - q: "Funciona nos dados móveis 4G/5G quando outras VPNs falham?"
+      a: "Sim. A VolnyVPN usa VLESS-Reality na porta TCP 443, fazendo a conexão parecer um acesso HTTPS comum para os filtros da operadora."
+    - q: "Preciso baixar outra configuração se um IP for bloqueado?"
+      a: "Não. Você importa apenas uma vez o seu link (sub-url) e o aplicativo sincroniza novas rotas automaticamente."
+    - q: "Quais formas de pagamento estão disponíveis?"
+      a: "No @volnyvpn_bot você paga com Telegram Stars (com recarga via SBP), criptomoedas TON e USDT, ou cartões Visa, Mastercard, Apple Pay e Google Pay via Stripe."
+    - q: "Quais dados vocês armazenam?"
+      a: "Nenhum histórico de navegação, consultas DNS ou IPs acessados. Nossos servidores rodam somente em memória RAM sobre Fedora CoreOS e Flatcar Linux sem arquivos de log."
 ---
-
-<div class="hx:mt-4 hx:mb-6">
-{{< hextra/hero-badge link="https://t.me/volnyvpn_bot" >}}
-  <span class="hx:w-2 hx:h-2 hx:rounded-full hx:bg-emerald-400 hx:inline-block"></span>
-  <span>Nuculo Incorporated · VLESS-Reality · Hysteria 2 · Nós CoreOS Zero-Disk</span>
-{{< /hextra/hero-badge >}}
-</div>
-
-<div class="hx:mt-2 hx:mb-6">
-{{< hextra/hero-headline >}}
-  Privacidade Sem Limites.&nbsp;<br class="hx:sm:block hx:hidden" />Além de Qualquer Firewall.
-{{< /hextra/hero-headline >}}
-</div>
-
-<div class="hx:mb-4 hx:max-w-3xl">
-{{< hextra/hero-subtitle >}}
-  A <strong>VolnyVPN</strong> (da <strong>Nuculo Incorporated</strong>) é uma rede de alta velocidade projetada para contornar inspeção profunda de pacotes (DPI), bloqueio de QUIC e listas brancas de operadoras sem queda de velocidade e com zero registros.
-{{< /hextra/hero-subtitle >}}
-</div>
-
-<div class="volny-hero-actions not-prose">
-  {{< hextra/hero-button text="Baixar Cliente" link="/pt/download/" >}}
-  <a href="https://t.me/volnyvpn_bot" target="_blank" rel="noreferrer" class="volny-btn-secondary">
-    <span>Obter Chave no Telegram</span>
-    <span>→</span>
-  </a>
-</div>
-
-<div class="volny-spec-strip not-prose">
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Protocolos</div>
-    <div class="volny-spec-value">VLESS-Reality · Hysteria 2 · AWG</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Sistema Imutável</div>
-    <div class="volny-spec-value">Fedora CoreOS &amp; Flatcar RAM</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">7 Regiões Edge</div>
-    <div class="volny-spec-value">SE · FI · PL · DE · KZ · TR · US</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Ativação</div>
-    <div class="volny-spec-value">&lt; 60s via Sub-URL Automática</div>
-  </div>
-</div>
-
-{{< hextra/feature-grid cols="3" >}}
-  {{< hextra/feature-card
-    title="Bypass Furtivo Anti-DPI e Whitelist"
-    icon="shield-check"
-    link="/pt/docs/"
-    subtitle="O tráfego mistura-se perfeitamente com sessões HTTPS/TLS 1.3 e QUIC (**VLESS-Reality**, **Hysteria 2**, **AmneziaWG-ready**), superando bloqueios de operadoras."
-  >}}
-  {{< hextra/feature-card
-    title="Nós Imutáveis Zero-Disk"
-    icon="server"
-    link="/pt/docs/"
-    subtitle="Executado em contêineres **Fedora CoreOS** e **Flatcar Linux** somente leitura em RAM; provedores de hospedagem não inspecionam cargas e nenhum log é gravado."
-  >}}
-  {{< hextra/feature-card
-    title="Roteamento Edge de Baixa Latência"
-    icon="globe-alt"
-    link="/pt/docs/"
-    subtitle="Rotas diretas em **Estocolmo, Helsinque, Varsóvia, Frankfurt, Almaty, Istambul e Leste dos EUA** para streaming 4K, chamadas e jogos sem atraso."
-  >}}
-  {{< hextra/feature-card
-    title="Uma URL de Assinatura em Todos os Dispositivos"
-    icon="refresh"
-    link="/pt/docs/"
-    subtitle="Links de assinatura atualizados automaticamente (`sub-url`) sincronizam novos servidores sem precisar reimportar configurações."
-  >}}
-  {{< hextra/feature-card
-    title="Configuração em 3 Cliques em 60 Segundos"
-    icon="lightning-bolt"
-    link="/pt/download/"
-    subtitle="Funciona imediatamente no **Windows, iOS, Android, macOS e Linux** com o cliente nativo beta ou importação em 1 clique no Hiddify, v2rayTun e Streisand."
-  >}}
-  {{< hextra/feature-card
-    title="Pagamentos Globais e Locais Simples"
-    icon="credit-card"
-    link="/pt/docs/billing/"
-    subtitle="Pague instantaneamente via **Telegram Stars** (compatível com SBP), **TON / USDT** ou cartões internacionais (**Stripe**)."
-  >}}
-{{< /hextra/feature-grid >}}
-
-<div class="volny-steps-section mt-16">
-  <h2 class="not-prose hx:text-2xl hx:font-bold hx:tracking-tight hx:mb-4 hx:text-gray-900 hx:dark:text-gray-100">Conectividade Sem Filtros em Três Passos</h2>
-</div>
-
-{{< cards cols="3" >}}
-  {{< card link="/pt/docs/" title="1. Início Rápido em 60 Segundos" subtitle="Gere seu sub-url pessoal no @volnyvpn_bot e conecte-se em qualquer sistema." icon="lightning-bolt" >}}
-  {{< card link="/pt/download/" title="2. Download e Importação 1 Clique" subtitle="Cliente nativo beta da VolnyVPN ou importação direta no v2rayTun, Hiddify e Streisand." icon="download" >}}
-  {{< card link="/pt/docs/billing/" title="3. Planos e Ativação Imediata" subtitle="Conecte até 5 dispositivos simultâneos via Telegram Stars, TON/USDT ou Stripe." icon="credit-card" >}}
-{{< /cards >}}

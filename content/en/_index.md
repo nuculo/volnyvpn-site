@@ -1,100 +1,151 @@
 ---
-title: "VolnyVPN — Censorship-Resistant High-Speed VPN"
-layout: hextra-home
-description: "Engineered by Nuculo Incorporated to bypass DPI inspection, QUIC throttling, and strict ISP whitelists without speed drops."
+title: "VolnyVPN: Fast VPN Built for Restricted Networks"
+description: "Watch 4K video, take calls, and open work tools on home Wi-Fi and strict mobile LTE/5G networks. Zero activity logs, one subscription link for 5 devices."
+
+hero:
+  headline: "VPN that keeps working when mobile networks lock down."
+  subtitle: "Watch YouTube in 4K, take voice and video calls, and use everyday apps and developer tools at full line speed. One subscription link connects up to 5 devices with zero activity logs."
+  primaryCta: "Download for Windows & Mobile"
+  secondaryCta: "Get key in @volnyvpn_bot"
+
+client:
+  statusConnected: "Connected"
+  transportLabel: "Transport"
+  routeLabel: "Exit location"
+  footerLeft: "0 logs · RAM-only node"
+  footerRight: "Auto-sync sub-url"
+  routes:
+    - code: "SE"
+      city: "Stockholm"
+      label: "Stockholm, SE"
+      ping: "22 ms"
+    - code: "FI"
+      city: "Helsinki"
+      label: "Helsinki, FI"
+      ping: "16 ms"
+    - code: "PL"
+      city: "Warsaw"
+      label: "Warsaw, PL"
+      ping: "28 ms"
+    - code: "DE"
+      city: "Frankfurt"
+      label: "Frankfurt, DE"
+      ping: "39 ms"
+    - code: "KZ"
+      city: "Almaty"
+      label: "Almaty, KZ"
+      ping: "34 ms"
+
+compare:
+  title: "Why ordinary VPNs stop working, and how VolnyVPN stays up"
+  subtitle: "ISP firewalls and mobile towers inspect packet headers in real time. Instead of fighting filters with obvious VPN protocols, VolnyVPN disguises traffic as normal web requests."
+  legacyTag: "Standard VPNs"
+  legacyTitle: "Plain WireGuard, OpenVPN & IPSec"
+  legacyItems:
+    - lead: "Fingerprinted in seconds"
+      body: "Fixed packet headers are recognized by DPI boxes immediately, dropping the handshake before it finishes."
+    - lead: "Dead on mobile LTE and 5G"
+      body: "Mobile operators throttle UDP ports and enforce strict SNI allowlists on cellular towers."
+    - lead: "Manual config headaches"
+      body: "Every blocked IP forces you to download and import a fresh static config file on every device."
+    - lead: "Mutable servers with disk logs"
+      body: "Standard rented Linux VMs keep persistent filesystems where system logs can accumulate."
+  volnyTag: "VolnyVPN"
+  volnyTitle: "Stealth TLS 1.3 & HTTP/3 Transport"
+  volnyItems:
+    - lead: "Looks like regular HTTPS web traffic"
+      body: "VLESS-Reality and Hysteria 2 match normal browser TLS 1.3 and HTTP/3 sessions on port 443."
+    - lead: "Built for strict mobile networks"
+      body: "Switch between Stealth TCP for cellular allowlists and fast UDP for home fiber in a single tap."
+    - lead: "One auto-updating subscription link"
+      body: "Import your personal sub-url once. New routes and rotated ports update in the background."
+    - lead: "Read-only RAM-backed servers"
+      body: "Nodes boot from read-only images in memory so datacenter hosts cannot inspect traffic or pull logs."
+  engTitle: "For network engineers"
+  engBody: "Nodes run immutable Fedora CoreOS and Flatcar Container Linux images booted into tmpfs RAM with dm-verity verification and access logging disabled. Transports include VLESS-Reality (XTLS-Vision), Hysteria 2, and AmneziaWG-compatible endpoints."
+  engLink: "Read technical docs"
+
+locations:
+  title: "Direct edge locations"
+  subtitle: "All 7 regions are included in every plan. Pick a specific city or let your client select the lowest-ping route."
+  note: "Typical RTT measured from Eastern & Central Europe"
+  colCity: "Location"
+  colCode: "Region"
+  colPing: "Typical ping"
+  colBestFor: "Best use case"
+  rows:
+    - city: "Helsinki, Finland"
+      code: "FI-HEL"
+      ping: "14 - 22 ms"
+      use: "Lowest latency for Northern & Eastern Europe, voice calls, 4K video"
+    - city: "Stockholm, Sweden"
+      code: "SE-ARN"
+      ping: "18 - 28 ms"
+      use: "Direct Tier-1 peering, everyday browsing, strict mobile whitelist routing"
+    - city: "Warsaw, Poland"
+      code: "PL-WAW"
+      ping: "24 - 34 ms"
+      use: "Low-jitter gaming, Discord voice, Central European cloud tools"
+    - city: "Frankfurt, Germany"
+      code: "DE-FRA"
+      ping: "34 - 45 ms"
+      use: "DE-CIX backbone hub for AI tools, GitHub, APIs, and 4K streaming"
+    - city: "Almaty, Kazakhstan"
+      code: "KZ-ALA"
+      ping: "28 - 42 ms"
+      use: "Fast regional routing for Central Asia, Urals, and Siberia"
+    - city: "Istanbul, Türkiye"
+      code: "TR-IST"
+      ping: "35 - 50 ms"
+      use: "Direct gateway for Southern regions, Caucasus, and Mediterranean"
+    - city: "US East (Virginia / NY)"
+      code: "US-IAD"
+      ping: "105 - 125 ms"
+      use: "US-only AI services, streaming catalogs, and North American cloud apps"
+
+pricing:
+  title: "Simple pricing, no account sign-up"
+  subtitle: "We do not ask for your email or phone number on this website. Keys are issued and renewed directly inside Telegram."
+  plans:
+    - name: "1 Month"
+      price: "$4.90"
+      period: "/ month"
+      desc: "Full speed across all 7 locations with no bandwidth caps. Good for travel or testing on all your devices."
+      devices: "Up to 5 devices on one link"
+      cta: "Get 1-month key"
+      featured: false
+    - name: "6 Months"
+      badge: "Popular"
+      price: "$3.90"
+      period: "/ month"
+      desc: "Billed once every 6 months ($23.40). Includes automatic route updates and priority Stealth TCP relays."
+      devices: "Up to 5 devices on one link"
+      cta: "Get 6-month key"
+      featured: true
+    - name: "1 Year"
+      badge: "Save 35%"
+      price: "$3.20"
+      period: "/ month"
+      desc: "Billed annually ($38.40). Set it up once on your phone, laptop, and home PC for the whole year."
+      devices: "Up to 5 devices on one link"
+      cta: "Get 1-year key"
+      featured: false
+  trialTitle: "Want to test on your ISP first?"
+  trialText: "Start @volnyvpn_bot in Telegram to grab a trial key and verify speed on your Wi-Fi and mobile carrier in 60 seconds."
+  payLabel: "Accepted payments:"
+  payDetailsLink: "Billing & device rules"
+
+faq:
+  title: "Common questions"
+  subtitle: "Straight answers on mobile blocks, device limits, payments, and privacy."
+  docsLink: "Full setup & troubleshooting guides"
+  items:
+    - q: "Will it work on mobile LTE/5G when other VPNs fail?"
+      a: "Yes. Standard VPNs fail on mobile data because carriers block UDP VPN headers and restrict allowed TLS domains. VolnyVPN includes VLESS-Reality over TCP port 443, which looks like normal HTTPS web traffic to carrier filters."
+    - q: "Do I need to download a new config if a server IP gets blocked?"
+      a: "No. You import one subscription link (sub-url) into your app. When we rotate endpoints or add fresh routes, your client pulls the update automatically."
+    - q: "How do I pay from Russia or from abroad?"
+      a: "Inside @volnyvpn_bot you can pay with Telegram Stars (easy to top up locally via SBP), TON or USDT crypto, or international Visa, Mastercard, Apple Pay, and Google Pay via Stripe."
+    - q: "What user data or activity logs do you store?"
+      a: "We do not log browsing history, DNS queries, or destination IPs. Our VPN nodes run read-only Fedora CoreOS and Flatcar Linux images entirely in RAM without persistent log files. Billing in Telegram only tracks your key expiration date and concurrent device limit."
 ---
-
-<div class="hx:mt-4 hx:mb-6">
-{{< hextra/hero-badge link="https://t.me/volnyvpn_bot" >}}
-  <span class="hx:w-2 hx:h-2 hx:rounded-full hx:bg-emerald-400 hx:inline-block"></span>
-  <span>Nuculo Incorporated · VLESS-Reality · Hysteria 2 · Immutable CoreOS Nodes</span>
-{{< /hextra/hero-badge >}}
-</div>
-
-<div class="hx:mt-2 hx:mb-6">
-{{< hextra/hero-headline >}}
-  Unthrottled Privacy.&nbsp;<br class="hx:sm:block hx:hidden" />Engineered Past Every Firewall.
-{{< /hextra/hero-headline >}}
-</div>
-
-<div class="hx:mb-4 hx:max-w-3xl">
-{{< hextra/hero-subtitle >}}
-  VolnyVPN is a high-speed, censorship-resistant network by <strong>Nuculo Incorporated</strong> built to defeat active DPI inspection, ISP QUIC throttling, and carrier-grade TLS whitelists—delivering raw wire-speed throughput with zero activity logs.
-{{< /hextra/hero-subtitle >}}
-</div>
-
-<div class="volny-hero-actions not-prose">
-  {{< hextra/hero-button text="Download Client" link="/download/" >}}
-  <a href="https://t.me/volnyvpn_bot" target="_blank" rel="noreferrer" class="volny-btn-secondary">
-    <span>Get Key in Telegram</span>
-    <span>→</span>
-  </a>
-</div>
-
-<div class="volny-spec-strip not-prose">
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Transport Stack</div>
-    <div class="volny-spec-value">VLESS-Reality · Hysteria 2 · AWG</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Node OS Substrate</div>
-    <div class="volny-spec-value">Fedora CoreOS &amp; Flatcar RAM</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">7 Direct Edge Hubs</div>
-    <div class="volny-spec-value">SE · FI · PL · DE · KZ · TR · US</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Provisioning Time</div>
-    <div class="volny-spec-value">&lt; 60s via Auto-Sync Sub-URL</div>
-  </div>
-</div>
-
-{{< hextra/feature-grid cols="3" >}}
-  {{< hextra/feature-card
-    title="Stealth Anti-DPI & Whitelist Bypass"
-    icon="shield-check"
-    link="/docs/bypass-modes/"
-    subtitle="Traffic blends seamlessly with standard HTTPS/TLS 1.3 and HTTP/3 QUIC streams using **VLESS-Reality**, **Hysteria 2**, and **AmneziaWG-ready** framing—defeating active probing and carrier SNI whitelists."
-  >}}
-  {{< hextra/feature-card
-    title="Immutable Zero-Disk Nodes"
-    icon="server"
-    link="/docs/faq/"
-    subtitle="Every relay runs on hardened, read-only **Fedora CoreOS** and **Flatcar Container Linux** images with ephemeral tmpfs state. Host providers cannot inspect workloads, and zero activity logs exist to seize."
-  >}}
-  {{< hextra/feature-card
-    title="Low-Latency Edge Routing"
-    icon="globe-alt"
-    link="/docs/bypass-modes/#edge-locations"
-    subtitle="Direct peering and congestion-aware routing across **Stockholm, Helsinki, Warsaw, Frankfurt, Almaty, Istanbul, and US East** keep 4K streaming, voice calls, and SSH sessions responsive."
-  >}}
-  {{< hextra/feature-card
-    title="One Subscription URL, Every Device"
-    icon="refresh"
-    link="/docs/"
-    subtitle="Import a single encrypted `sub-url` once. Endpoint rotations, port hopping, and new regional relays propagate automatically without manually re-importing static config files."
-  >}}
-  {{< hextra/feature-card
-    title="3-Click Setup in 60 Seconds"
-    icon="lightning-bolt"
-    link="/download/"
-    subtitle="Works out of the box across **Windows, iOS, Android, macOS, and Linux** via the VolnyVPN native client beta or 1-click deep links into Hiddify, v2rayTun, and Streisand."
-  >}}
-  {{< hextra/feature-card
-    title="Frictionless Global & Local Payments"
-    icon="credit-card"
-    link="/docs/billing/"
-    subtitle="Activate or renew in seconds inside `@volnyvpn_bot` using **Telegram Stars** (SBP-friendly), **TON / USDT** on-chain crypto, or international bank cards powered by **Stripe**."
-  >}}
-{{< /hextra/feature-grid >}}
-
-<div class="volny-steps-section mt-16">
-  <h2 class="not-prose hx:text-2xl hx:font-bold hx:tracking-tight hx:mb-4 hx:text-gray-900 hx:dark:text-gray-100">Deploy Unfiltered Connectivity in Three Steps</h2>
-</div>
-
-{{< cards cols="3" >}}
-  {{< card link="/docs/" title="1. 60-Second Quick Start" subtitle="Generate your personal sub-url in @volnyvpn_bot and connect on any OS." icon="lightning-bolt" >}}
-  {{< card link="/download/" title="2. Download & 1-Click Import" subtitle="Grab VolnyVPN native beta builds or import directly into v2rayTun, Hiddify, or Streisand." icon="download" >}}
-  {{< card link="/docs/bypass-modes/" title="3. Anti-DPI Architecture" subtitle="Choose between VLESS-Reality TCP stealth and Hysteria 2 UDP acceleration." icon="chip" >}}
-{{< /cards >}}

@@ -4,7 +4,7 @@ description: "Download VolnyVPN native client beta builds or connect immediately
 toc: true
 ---
 
-Connect to the VolnyVPN network today across all desktop and mobile platforms. Every VolnyVPN subscription URL (`sub-url`) issued by [`@volnyvpn_bot`](https://t.me/volnyvpn_bot) works seamlessly in **both** the official **VolnyVPN Native Client (Beta)** and battle-tested open-core compatible clients (**Hiddify**, **v2rayTun**, **Streisand**, and **sing-box**).
+Connect to the VolnyVPN network today across all desktop and mobile platforms. Every VolnyVPN subscription URL (`sub-url`) issued by [`@volnyvpn_bot`](https://t.me/volnyvpn_bot) works directly in **both** the official **VolnyVPN Native Client (Beta)** and compatible open-source clients (**Hiddify**, **v2rayTun**, **Streisand**, and **sing-box**).
 
 {{< callout type="info" >}}
 **Already have a key?** Generate or view your personal `https://...` subscription URL inside [**@volnyvpn_bot**](https://t.me/volnyvpn_bot) first, then pick your operating system below.

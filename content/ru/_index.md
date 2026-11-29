@@ -1,100 +1,151 @@
 ---
-title: "VolnyVPN — Высокоскоростной VPN с обходом DPI и белых списков"
-layout: hextra-home
-description: "Разработан Nuculo Incorporated для обхода глубокой фильтрации пакетов (DPI), замедления QUIC и белых списков провайдеров без потери скорости."
+title: "VolnyVPN: Быстрый VPN для работы под блокировками"
+description: "YouTube в 4K, звонки в мессенджерах и рабочие сервисы на домашнем Wi-Fi и мобильном интернете LTE/5G. Без логов, до 5 устройств по одной ссылке."
+
+hero:
+  headline: "VPN, который работает даже под жёсткими блокировками и на мобильной сети."
+  subtitle: "Смотрите YouTube в 4K, созванивайтесь без задержек и открывайте рабочие сервисы без просадок скорости. Одна ссылка-подписка подключает до 5 ваших устройств без регистрации почты и без логов."
+  primaryCta: "Скачать для Windows и смартфона"
+  secondaryCta: "Получить ключ в @volnyvpn_bot"
+
+client:
+  statusConnected: "Подключено"
+  transportLabel: "Протокол"
+  routeLabel: "Точка выхода"
+  footerLeft: "0 логов · Узел только в RAM"
+  footerRight: "Автообновление sub-url"
+  routes:
+    - code: "SE"
+      city: "Стокгольм"
+      label: "Стокгольм, SE"
+      ping: "22 мс"
+    - code: "FI"
+      city: "Хельсинки"
+      label: "Хельсинки, FI"
+      ping: "16 мс"
+    - code: "PL"
+      city: "Варшава"
+      label: "Варшава, PL"
+      ping: "28 мс"
+    - code: "DE"
+      city: "Франкфурт"
+      label: "Франкфурт, DE"
+      ping: "39 мс"
+    - code: "KZ"
+      city: "Алматы"
+      label: "Алматы, KZ"
+      ping: "34 мс"
+
+compare:
+  title: "Почему обычные VPN перестают открываться и за счёт чего работает VolnyVPN"
+  subtitle: "Провайдеры и сотовые операторы проверяют пакеты на лету через ТСПУ (DPI). Вместо устаревших VPN-протоколов VolnyVPN маскирует соединение под обычный веб-трафик."
+  legacyTag: "Обычные VPN"
+  legacyTitle: "Стандартные WireGuard, OpenVPN и IPSec"
+  legacyItems:
+    - lead: "Блокируются за секунды"
+      body: "Характерные заголовки пакетов распознаются оборудованием ТСПУ сразу на этапе установки связи."
+    - lead: "Не работают на мобильном LTE и 5G"
+      body: "Сотовые операторы режут UDP-трафик и включают строгие белые списки доменов на базовых станциях."
+    - lead: "Постоянная ручная замена конфигов"
+      body: "При блокировке очередного IP приходится заново скачивать файлы и перенастраивать каждое устройство."
+    - lead: "Обычные серверы с записью на диск"
+      body: "Типовые виртуальные машины хранят системные журналы на жёстких дисках хостинг-провайдера."
+  volnyTag: "VolnyVPN"
+  volnyTitle: "Маскировка под HTTPS/TLS 1.3 и HTTP/3"
+  volnyItems:
+    - lead: "Выглядит как открытие обычного сайта"
+      body: "Протоколы VLESS-Reality и Hysteria 2 работают на порту 443 и не отличаются от обычного браузерного трафика."
+    - lead: "Стабильная связь в мобильных сетях"
+      body: "Переключайтесь в один клик между скрытным TCP для сотовых сетей и скоростным UDP для домашнего оптоволокна."
+    - lead: "Одна автообновляемая ссылка"
+      body: "Добавьте ссылку sub-url один раз: свежие маршруты и резервные порты подтягиваются сами в фоне."
+    - lead: "Бездисковые серверы в оперативной памяти"
+      body: "Узлы загружаются в режиме только для чтения в RAM: у дата-центра нет доступа к трафику и логам."
+  engTitle: "Для сетевых инженеров"
+  engBody: "Узлы работают на неизменяемых образах Fedora CoreOS и Flatcar Container Linux в tmpfs (RAM) с проверкой целостности dm-verity и отключённым журналированием сессий. Доступны VLESS-Reality (XTLS-Vision), Hysteria 2 и совместимые с AmneziaWG маршруты."
+  engLink: "Техническая документация"
+
+locations:
+  title: "Прямые зарубежные локации"
+  subtitle: "Все 7 стран входят в любой тариф. Выбирайте конкретный город вручную или оставьте автовыбор по минимальному пингу."
+  note: "Средний пинг из Европейской части РФ и СНГ"
+  colCity: "Локация"
+  colCode: "Код узла"
+  colPing: "Типичный пинг"
+  colBestFor: "Для каких задач лучше всего"
+  rows:
+    - city: "Хельсинки, Финляндия"
+      code: "FI-HEL"
+      ping: "14 - 22 мс"
+      use: "Минимальная задержка для Северо-Запада и Центра, звонки и YouTube в 4K"
+    - city: "Стокгольм, Швеция"
+      code: "SE-ARN"
+      ping: "18 - 28 мс"
+      use: "Прямые магистральные каналы Tier-1, работа в мобильных сетях с белыми списками"
+    - city: "Варшава, Польша"
+      code: "PL-WAW"
+      ping: "24 - 34 мс"
+      use: "Онлайн-игры без скачков пинга, голосовые чаты Discord и рабочие созвоны"
+    - city: "Франкфурт, Германия"
+      code: "DE-FRA"
+      ping: "34 - 45 мс"
+      use: "Узел обмена трафиком DE-CIX: доступ к ChatGPT, Claude, GitHub и облачным API"
+    - city: "Алматы, Казахстан"
+      code: "KZ-ALA"
+      ping: "28 - 42 мс"
+      use: "Короткий маршрут для Урала, Сибири и Центральной Азии"
+    - city: "Стамбул, Турция"
+      code: "TR-IST"
+      ping: "35 - 50 мс"
+      use: "Быстрый маршрут для Юга, Кавказа и поездок по региону"
+    - city: "Восток США (Вирджиния / Нью-Йорк)"
+      code: "US-IAD"
+      ping: "105 - 125 мс"
+      use: "Американские AI-сервисы, медиакаталоги и зарубежные платёжные сайты"
+
+pricing:
+  title: "Понятные тарифы без регистрации на сайте"
+  subtitle: "Мы не просим почту, телефон или паспортные данные. Ключ выпускается за пару секунд прямо в Telegram-боте."
+  plans:
+    - name: "1 месяц"
+      price: "449 ₽"
+      period: "/ мес"
+      desc: "Полная скорость во всех 7 локациях без лимитов по гигабайтам. Удобно для поездок и проверки на своих устройствах."
+      devices: "До 5 устройств по одной ссылке"
+      cta: "Выбрать 1 месяц"
+      featured: false
+    - name: "6 месяцев"
+      badge: "Популярный"
+      price: "349 ₽"
+      period: "/ мес"
+      desc: "Единовременная оплата за полгода. Автообновление маршрутов и приоритетные узлы для мобильных сетей."
+      devices: "До 5 устройств по одной ссылке"
+      cta: "Выбрать 6 месяцев"
+      featured: true
+    - name: "1 год"
+      badge: "Выгода 35%"
+      price: "290 ₽"
+      period: "/ мес"
+      desc: "Оплата раз в год. Настройте один раз на телефоне, ноутбуке и домашнем ПК и забудьте о блокировках."
+      devices: "До 5 устройств по одной ссылке"
+      cta: "Выбрать 1 год"
+      featured: false
+  trialTitle: "Хотите сначала проверить на своём операторе?"
+  trialText: "Запустите @volnyvpn_bot в Telegram, получите пробный ключ и проверьте скорость на домашнем Wi-Fi и LTE за минуту."
+  payLabel: "Способы оплаты:"
+  payDetailsLink: "Подробнее об оплате и СБП"
+
+faq:
+  title: "Частые вопросы"
+  subtitle: "Коротко и по делу о мобильных сетях, оплате из РФ, лимите устройств и приватности."
+  docsLink: "Все инструкции по настройке"
+  items:
+    - q: "Будет ли работать на мобильном интернете, когда другие VPN не подключаются?"
+      a: "Да. Обычные VPN перестают работать на LTE/4G из-за блокировки UDP-протоколов и фильтрации доменов на вышках. В VolnyVPN используется протокол VLESS-Reality поверх TCP-порта 443, который для фильтров оператора выглядит как обычное посещение HTTPS-сайта."
+    - q: "Нужно ли заново качать конфиги, если какой-то IP заблокируют?"
+      a: "Нет. Вы один раз добавляете в приложение ссылку-подписку (sub-url). Когда мы обновляем адреса или добавляем новые узлы, клиент сам подтягивает свежий список без вашего участия."
+    - q: "Как оплатить подписку из России или из-за рубежа?"
+      a: "Прямо в боте @volnyvpn_bot доступна оплата через Telegram Stars (пополняются российской картой через СБП за полминуты), криптовалютой TON и USDT, а также зарубежными картами Visa, Mastercard, Apple Pay и Google Pay через Stripe."
+    - q: "Какие данные и логи вы храните?"
+      a: "Мы не ведём историю посещений, список открываемых сайтов или DNS-запросов. Все VPN-узлы работают на неизменяемых образах Fedora CoreOS и Flatcar Linux только в оперативной памяти (RAM) без записи логов на диск. В боте хранится только срок действия вашего ключа и число активных слотов."
 ---
-
-<div class="hx:mt-4 hx:mb-6">
-{{< hextra/hero-badge link="https://t.me/volnyvpn_bot" >}}
-  <span class="hx:w-2 hx:h-2 hx:rounded-full hx:bg-emerald-400 hx:inline-block"></span>
-  <span>Nuculo Incorporated · VLESS-Reality · Hysteria 2 · Бездисковые узлы CoreOS</span>
-{{< /hextra/hero-badge >}}
-</div>
-
-<div class="hx:mt-2 hx:mb-6">
-{{< hextra/hero-headline >}}
-  Свободный интернет на полной скорости.&nbsp;<br class="hx:sm:block hx:hidden" />Поверх любых блокировок.
-{{< /hextra/hero-headline >}}
-</div>
-
-<div class="hx:mb-4 hx:max-w-3xl">
-{{< hextra/hero-subtitle >}}
-  <strong>VolnyVPN</strong> от <strong>Nuculo Incorporated</strong> — высокоскоростная сеть, спроектированная для обхода систем глубокого анализа трафика (DPI / ТСПУ), шейпинга QUIC и жёстких белых списков мобильных операторов без падения скорости и без хранения логов.
-{{< /hextra/hero-subtitle >}}
-</div>
-
-<div class="volny-hero-actions not-prose">
-  {{< hextra/hero-button text="Скачать клиент" link="/ru/download/" >}}
-  <a href="https://t.me/volnyvpn_bot" target="_blank" rel="noreferrer" class="volny-btn-secondary">
-    <span>Получить ключ в Telegram</span>
-    <span>→</span>
-  </a>
-</div>
-
-<div class="volny-spec-strip not-prose">
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Стек протоколов</div>
-    <div class="volny-spec-value">VLESS-Reality · Hysteria 2 · AWG</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Серверная ОС</div>
-    <div class="volny-spec-value">Fedora CoreOS и Flatcar в RAM</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">7 прямых локаций</div>
-    <div class="volny-spec-value">SE · FI · PL · DE · KZ · TR · US</div>
-  </div>
-  <div class="volny-spec-item">
-    <div class="volny-spec-label">Подключение</div>
-    <div class="volny-spec-value">&lt; 60 сек по единому Sub-URL</div>
-  </div>
-</div>
-
-{{< hextra/feature-grid cols="3" >}}
-  {{< hextra/feature-card
-    title="Невидимый обход DPI и белых списков"
-    icon="shield-check"
-    link="/ru/docs/bypass-modes/"
-    subtitle="Трафик неотличим от обычных сессий HTTPS/TLS 1.3 и HTTP/3 QUIC благодаря **VLESS-Reality**, **Hysteria 2** и поддержке **AmneziaWG** — устойчив к активному зондированию и фильтрации по SNI."
-  >}}
-  {{< hextra/feature-card
-    title="Неизменяемые бездисковые серверы"
-    icon="server"
-    link="/ru/docs/faq/"
-    subtitle="Узлы работают в изолированных контейнерах на неизменяемых образах **Fedora CoreOS** и **Flatcar Linux** только в оперативной памяти. Хостинг-провайдеры не видят нагрузку, логи активности не ведутся."
-  >}}
-  {{< hextra/feature-card
-    title="Низкий пинг и прямые маршруты"
-    icon="globe-alt"
-    link="/ru/docs/bypass-modes/#edge-locations"
-    subtitle="Прямой пиринг через **Стокгольм, Хельсинки, Варшаву, Франкфурт, Алматы, Стамбул и Восток США** обеспечивает мгновенный отклик 4K-видео, звонков и рабочих сервисов."
-  >}}
-  {{< hextra/feature-card
-    title="Одна ссылка-подписка на все устройства"
-    icon="refresh"
-    link="/ru/docs/"
-    subtitle="Добавьте автообновляемую ссылку `sub-url` один раз: новые узлы, резервные порты и свежие маршруты подтягиваются автоматически без ручного переимпорта конфигов."
-  >}}
-  {{< hextra/feature-card
-    title="Настройка в 3 клика за 60 секунд"
-    icon="lightning-bolt"
-    link="/ru/download/"
-    subtitle="Готов к работе на **Windows, iOS, Android, macOS и Linux** — через фирменный клиент VolnyVPN (бета) или импорт в 1 клик в v2rayTun, Hiddify и Streisand."
-  >}}
-  {{< hextra/feature-card
-    title="Удобная оплата в РФ и по всему миру"
-    icon="credit-card"
-    link="/ru/docs/billing/"
-    subtitle="Мгновенная оплата в `@volnyvpn_bot` через **Telegram Stars** (удобно через **СБП**), криптовалюту **TON / USDT** или зарубежные банковские карты (**Stripe**)."
-  >}}
-{{< /hextra/feature-grid >}}
-
-<div class="volny-steps-section mt-16">
-  <h2 class="not-prose hx:text-2xl hx:font-bold hx:tracking-tight hx:mb-4 hx:text-gray-900 hx:dark:text-gray-100">Подключитесь за три простых шага</h2>
-</div>
-
-{{< cards cols="3" >}}
-  {{< card link="/ru/docs/" title="1. Быстрый старт за 60 секунд" subtitle="Получите персональную ссылку sub-url в @volnyvpn_bot и включите защиту." icon="lightning-bolt" >}}
-  {{< card link="/ru/download/" title="2. Скачать приложение" subtitle="Нативный бета-клиент VolnyVPN и импорт в 1 клик для v2rayTun, Hiddify и Streisand." icon="download" >}}
-  {{< card link="/ru/docs/bypass-modes/" title="3. Режимы обхода блокировок" subtitle="Когда выбрать скрытный VLESS-Reality TCP, а когда скоростной Hysteria 2 UDP." icon="chip" >}}
-{{< /cards >}}

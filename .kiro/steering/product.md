@@ -16,6 +16,7 @@ inclusion: always
 4. **Client Ecosystem:** Pairs the official **VolnyVPN Native Client (Beta)** with instant **1-click deep-link imports** (`v2rayTun`, `Hiddify`, `Streisand`, `sing-box`) across Windows, iOS, Android, macOS, and Linux.
 5. **Payment Rails:** **Telegram Stars** (SBP-friendly), **TON / USDT** crypto, and international cards via **Stripe**—managed inside `@volnyvpn_bot` without requiring email/phone sign-up on the website.
 
-## Editorial & Security Rules
-- **Tone:** High-trust network engineering clarity—concise, scannable, zero marketing hype or unverifiable "100% unhackable" claims, zero placeholder text.
+## Editorial & Anti-Slop Rules
+- **Tone:** Plain, direct, human-crafted clarity (Mullvad / Tailscale / Amnezia benchmark). Write for everyday users first, with a dedicated compact technical block for network engineers.
+- **Strict Bans:** Never use pill badges above H1, walls of identical stock-icon cards on the homepage, em-dashes (`—`), or LLM buzzwords ("Unthrottled", "Frictionless", "Seamless", "Substrate", "Unfiltered Connectivity", "Carrier-grade", "Empower", "Next-gen", "бесшовный", "непревзойдённый").
 - **Credential Hygiene:** Always remind users never to paste raw `sub-url` tokens or unredacted profile exports into public chats; document key rotation via `@volnyvpn_bot`.
