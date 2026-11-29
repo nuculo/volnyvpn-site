@@ -208,6 +208,33 @@ html.dark body {
   background: rgba(16, 185, 129, 0.12);
 }
 
+/* Ensure Hextra card grids span full width inside hextra-home flex-start container
+   and render a crisp 3-column horizontal row on desktop without 2+1 subpixel wrapping */
+.hextra-cards {
+  width: 100%;
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .hextra-cards[style*="--hextra-cards-grid-cols: 3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 960px) {
+  .hextra-cards[style*="--hextra-cards-grid-cols: 3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Generous top breathing room above the "Three Steps" section heading */
+.volny-steps-section,
+.mt-16,
+.hx\:mt-16 {
+  width: 100%;
+  margin-top: 4rem !important;
+  margin-bottom: 1.25rem;
+}
+
 /* Footer dark obsidian refinement */
 .dark .hextra-footer {
   background-color: #04070d !important;

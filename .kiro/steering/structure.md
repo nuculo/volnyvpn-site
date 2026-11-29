@@ -19,8 +19,7 @@ inclusion: always
 │   └── tr/                       # Türkçe -> served at /tr/
 ├── i18n/                         # Navbar & UI translation bundles (en, ru, de, es, pt, tr)
 ├── static/
-│   ├── CNAME                     # Custom domain: volnyvpn.com
-│   ├── favicon.svg               # Vector VolnyVPN "V" mark
+│   ├── favicon.svg               # Vector VolnyVPN "V" mark (add CNAME=volnyvpn.com on prod cutover)
 │   └── images/logo.svg           # Navbar VolnyVPN "V" brand mark
 ├── go.mod / go.sum               # Hugo Go Module dependencies (Hextra)
 └── hugo.yaml                     # Root configuration, menu, and 6-language matrix

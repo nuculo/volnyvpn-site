@@ -18,4 +18,6 @@ inclusion: always
 ## Verification & Deployment
 - **Local Dev Server:** `hugo server -D --disableFastRender`
 - **Production Build Check:** `hugo --gc --minify` (must complete with exit code `0` and zero warnings).
-- **Hosting:** GitHub Pages via `.github/workflows/hugo.yaml` (`configure-pages@v5`, `upload-pages-artifact@v3`, `deploy-pages@v4`) bound to custom domain `volnyvpn.com` (`static/CNAME`).
+- **Hosting & Domain Cutover:**
+  - **Staging (Active):** Deployed via `.github/workflows/hugo.yaml` (`configure-pages@v5`, `upload-pages-artifact@v3`, `deploy-pages@v4`) to `https://nuculo.github.io/volnyvpn-site/`. `static/CNAME` is intentionally omitted during staging so the live `volnyvpn.com` Netlify deployment remains untouched.
+  - **Production Cutover (`volnyvpn.com`):** When ready to switch DNS from Netlify to GitHub Pages, restore `static/CNAME` containing `volnyvpn.com` and point apex/www records to GitHub Pages.

@@ -25,7 +25,7 @@ toc: true
     </div>
     <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.88rem;">
       <a href="https://t.me/volnyvpn_bot" target="_blank" rel="noreferrer" class="volny-btn-secondary" style="justify-content:center;padding:0.55rem 1rem;">VolnyVPN Native Beta (в боте)</a>
-      <a href="/ru/docs/windows/" style="text-align:center;opacity:0.85;padding-top:0.25rem;">Инструкция Hiddify / v2rayTun для Windows →</a>
+      <a href="../docs/windows/" style="text-align:center;opacity:0.85;padding-top:0.25rem;">Инструкция Hiddify / v2rayTun для Windows →</a>
     </div>
   </div>
 
@@ -73,7 +73,7 @@ toc: true
     </div>
     <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.88rem;">
       <a href="https://apps.apple.com/app/v2raytun/id6476628951" target="_blank" rel="noreferrer" class="volny-btn-secondary" style="justify-content:center;padding:0.55rem 1rem;">v2rayTun / Hiddify для macOS</a>
-      <a href="/ru/docs/macos-linux/" style="text-align:center;opacity:0.85;padding-top:0.25rem;">Настройка macOS и TUN-режима →</a>
+      <a href="../docs/macos-linux/" style="text-align:center;opacity:0.85;padding-top:0.25rem;">Настройка macOS и TUN-режима →</a>
     </div>
   </div>
 
@@ -89,7 +89,7 @@ toc: true
     </div>
     <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.88rem;">
       <a href="https://t.me/volnyvpn_bot" target="_blank" rel="noreferrer" class="volny-btn-secondary" style="justify-content:center;padding:0.55rem 1rem;">VolnyVPN Linux x86_64 Beta</a>
-      <a href="/ru/docs/macos-linux/#linux-setup" style="text-align:center;opacity:0.85;padding-top:0.25rem;">Инструкция CLI, AppImage и systemd →</a>
+      <a href="../docs/macos-linux/#linux-setup" style="text-align:center;opacity:0.85;padding-top:0.25rem;">Инструкция CLI, AppImage и systemd →</a>
     </div>
   </div>
 </div>

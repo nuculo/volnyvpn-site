@@ -88,3 +88,13 @@ description: "Projetada pela Nuculo Incorporated para contornar inspeção DPI, 
     subtitle="Pague instantaneamente via **Telegram Stars** (compatível com SBP), **TON / USDT** ou cartões internacionais (**Stripe**)."
   >}}
 {{< /hextra/feature-grid >}}
+
+<div class="volny-steps-section mt-16">
+  <h2 class="not-prose hx:text-2xl hx:font-bold hx:tracking-tight hx:mb-4 hx:text-gray-900 hx:dark:text-gray-100">Conectividade Sem Filtros em Três Passos</h2>
+</div>
+
+{{< cards cols="3" >}}
+  {{< card link="/pt/docs/" title="1. Início Rápido em 60 Segundos" subtitle="Gere seu sub-url pessoal no @volnyvpn_bot e conecte-se em qualquer sistema." icon="lightning-bolt" >}}
+  {{< card link="/pt/download/" title="2. Download e Importação 1 Clique" subtitle="Cliente nativo beta da VolnyVPN ou importação direta no v2rayTun, Hiddify e Streisand." icon="download" >}}
+  {{< card link="/pt/docs/billing/" title="3. Planos e Ativação Imediata" subtitle="Conecte até 5 dispositivos simultâneos via Telegram Stars, TON/USDT ou Stripe." icon="credit-card" >}}
+{{< /cards >}}

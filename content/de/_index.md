@@ -88,3 +88,13 @@ description: "Entwickelt von Nuculo Incorporated zur Umgehung von DPI, QUIC-Dros
     subtitle="Bezahlen Sie sekundenschnell via **Telegram Stars** (SBP-kompatibel), **TON / USDT** Kryptowährung oder internationalen Bankkarten (**Stripe**)."
   >}}
 {{< /hextra/feature-grid >}}
+
+<div class="volny-steps-section mt-16">
+  <h2 class="not-prose hx:text-2xl hx:font-bold hx:tracking-tight hx:mb-4 hx:text-gray-900 hx:dark:text-gray-100">Ungefilterte Verbindung in drei Schritten</h2>
+</div>
+
+{{< cards cols="3" >}}
+  {{< card link="/de/docs/" title="1. 60-Sekunden-Schnellstart" subtitle="Erstellen Sie Ihre persönliche sub-url in @volnyvpn_bot für jedes Betriebssystem." icon="lightning-bolt" >}}
+  {{< card link="/de/download/" title="2. Download & 1-Klick-Import" subtitle="Nativer VolnyVPN Beta-Client oder Direktimport in v2rayTun, Hiddify und Streisand." icon="download" >}}
+  {{< card link="/de/docs/billing/" title="3. Tarife & Sofort-Aktivierung" subtitle="Flexible Zahlung per Telegram Stars, TON/USDT oder Stripe für bis zu 5 Geräte." icon="credit-card" >}}
+{{< /cards >}}

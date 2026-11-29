@@ -89,7 +89,7 @@ description: "Разработан Nuculo Incorporated для обхода гл�
   >}}
 {{< /hextra/feature-grid >}}
 
-<div class="hx:mt-14 hx:mb-6 hx:w-full">
+<div class="volny-steps-section mt-16">
   <h2 class="not-prose hx:text-2xl hx:font-bold hx:tracking-tight hx:mb-4 hx:text-gray-900 hx:dark:text-gray-100">Подключитесь за три простых шага</h2>
 </div>
 

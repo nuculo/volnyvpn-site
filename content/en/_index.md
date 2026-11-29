@@ -89,7 +89,7 @@ description: "Engineered by Nuculo Incorporated to bypass DPI inspection, QUIC t
   >}}
 {{< /hextra/feature-grid >}}
 
-<div class="hx:mt-14 hx:mb-6 hx:w-full">
+<div class="volny-steps-section mt-16">
   <h2 class="not-prose hx:text-2xl hx:font-bold hx:tracking-tight hx:mb-4 hx:text-gray-900 hx:dark:text-gray-100">Deploy Unfiltered Connectivity in Three Steps</h2>
 </div>
 

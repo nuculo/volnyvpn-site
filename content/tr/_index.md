@@ -88,3 +88,13 @@ description: "DPI engellerini, QUIC yavaşlatmalarını ve İSS beyaz listelerin
     subtitle="**Telegram Stars** (SBP uyumlu), **TON / USDT** kripto para veya uluslararası banka/kredi kartlarıyla (**Stripe**) saniyeler içinde ödeme yapın."
   >}}
 {{< /hextra/feature-grid >}}
+
+<div class="volny-steps-section mt-16">
+  <h2 class="not-prose hx:text-2xl hx:font-bold hx:tracking-tight hx:mb-4 hx:text-gray-900 hx:dark:text-gray-100">Üç Adımda Engelsiz Bağlantı</h2>
+</div>
+
+{{< cards cols="3" >}}
+  {{< card link="/tr/docs/" title="1. 60 Saniyede Hızlı Başlangıç" subtitle="@volnyvpn_bot üzerinden kişisel sub-url bağlantınızı alın ve hemen bağlanın." icon="lightning-bolt" >}}
+  {{< card link="/tr/download/" title="2. İndirme ve Tek Tıkla Aktarım" subtitle="VolnyVPN yerel beta istemcisi veya v2rayTun, Hiddify ve Streisand için tek tıkla kurulum." icon="download" >}}
+  {{< card link="/tr/docs/billing/" title="3. Paketler ve Anında Aktivasyon" subtitle="Telegram Stars, TON/USDT veya Stripe ile aynı anda 5 cihaza kadar kullanım." icon="credit-card" >}}
+{{< /cards >}}
